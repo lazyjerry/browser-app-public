@@ -13,10 +13,11 @@ rm -f \
   site/assets/style.css \
   site/assets/style-20261104.css \
   site/assets/style-20261104-2.css \
+  site/assets/style-20261205.css \
   site/assets/language-tabs.js \
   site/assets/language-tabs-20261104.js
 
-cat > site/assets/style-20261205.css <<'CSS'
+cat > site/assets/style-20261205-2.css <<'CSS'
 :root {
   color-scheme: light;
   --ink: #171e34;
@@ -133,6 +134,17 @@ h2, h3, p { margin-top: 0; }
 h2 { margin-bottom: 4px; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.18; letter-spacing: -.035em; }
 h3 { margin: 22px 0 5px; font-size: 1.02rem; line-height: 1.45; }
 .card-heading p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.journey { margin-bottom: 46px; }
+.journey-lead { max-width: 780px; margin: 0 0 24px; font-size: 1.04rem; }
+.journey-lead strong { display: block; margin-bottom: 6px; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.18; letter-spacing: -.035em; }
+.journey-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.journey-step { display: flex; min-width: 0; flex-direction: column; padding: 20px 18px 18px; background: var(--card); border: 1px solid var(--line); border-top: 7px solid var(--accent, var(--coral)); box-shadow: 5px 5px 0 var(--shadow); }
+.journey-time { align-self: flex-start; margin-bottom: 12px; padding: 4px 8px; color: white; background: var(--accent, var(--coral)); font: 850 .74rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; }
+.journey-step:not(.accent-violet):not(.accent-blue):not(.accent-green) .journey-time { color: var(--ink); }
+.journey-step h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.journey-step p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.journey-tag { align-self: flex-start; margin-top: auto; padding: 3px 8px; border: 1px solid var(--ink); font: 750 .7rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.journey-end { margin: 20px 0 0; padding-left: 16px; border-left: 5px solid var(--green); font-weight: 850; }
 .tool-card > p:last-child, .tool-card > ul:last-child { margin-bottom: 0; }
 .tool-card ul, .tool-card ol { margin: 8px 0 0; padding-left: 1.2em; }
 .tool-card li + li { margin-top: 7px; }
@@ -202,6 +214,7 @@ a.store-button:hover { color: var(--ink); transform: translate(-1px, -1px); box-
   .hero-intro { max-width: 620px; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split-band { grid-template-columns: 1fr; }
+  .journey-steps { grid-template-columns: 1fr; gap: 12px; }
 }
 
 @media (max-width: 760px) {
@@ -225,6 +238,8 @@ a.store-button:hover { color: var(--ink); transform: translate(-1px, -1px); box-
   .policy-grid .wide, .support-grid .wide { grid-column: auto; }
   .tool-card, .language-card, .download-closing { padding: 20px; box-shadow: 4px 4px 0 var(--shadow); }
   .split-band { margin-top: 28px; }
+  .journey { margin-bottom: 32px; }
+  .journey-step { padding: 16px; box-shadow: 4px 4px 0 var(--shadow); }
   .statement { padding: 22px; box-shadow: 4px 4px 0 rgba(237, 115, 95, .42); }
   .page-hero { padding-block: 28px 22px; }
   .page-hero h1 { font-size: 2.45rem; }
@@ -373,7 +388,7 @@ cat > site/index.html <<'HTML'
   <meta property="og:url" content="https://localcove.jlab-app.cloud/">
   <meta property="og:image" content="https://localcove.jlab-app.cloud/assets/icon.png">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261205.css">
+  <link rel="stylesheet" href="/assets/style-20261205-2.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
@@ -395,6 +410,18 @@ cat > site/index.html <<'HTML'
         <p class="hero-intro"><strong>讓 localhost 工具離開分頁堆。</strong>Localcove 把本機 AI 工具、開發儀表板與自架網頁放進獨立 Mac 視窗；開啟就到工具，不被日常瀏覽打斷。</p>
       </section>
       <main id="main-zh">
+        <section class="journey" id="journey-zh" aria-labelledby="journey-title-zh">
+          <div class="section-heading"><h2 class="section-label" id="journey-title-zh">使用旅程</h2><span class="rule" aria-hidden="true"></span></div>
+          <p class="journey-lead"><strong>跟著 Localcove 過一天</strong>你在 Mac 上跑著一個 AI 工具，網址是 <code>http://localhost:3000</code>。以前它埋在瀏覽器幾十個分頁裡；從今天起，它有自己的視窗。</p>
+          <ol class="journey-steps">
+            <li class="journey-step"><span class="journey-time">08:55</span><h3>只做一次的設定</h3><p>按 ⌘, 打開偏好設定，在「首頁網址」填入工具網址，選「儲存並開啟首頁」。之後每次打開 Localcove，直接就是這個工具。</p><span class="journey-tag">⌘, 偏好設定</span></li>
+            <li class="journey-step accent-violet"><span class="journey-time">09:00</span><h3>服務還在暖機</h3><p>本機服務還沒跑起來，畫面不會丟給你一張錯誤頁。Localcove 先擺上一座時鐘，每 10 秒重試；服務一就緒，自動接回工具。</p><span class="journey-tag">離線時鐘</span></li>
+            <li class="journey-step accent-blue"><span class="journey-time">10:30</span><h3>連結不再把你帶走</h3><p>工具的回覆附了一篇官方文件。點下去，文件在預設瀏覽器打開，Localcove 停在原本的對話，不會被拖去別的網站。</p><span class="journey-tag">換頁分流</span></li>
+            <li class="journey-step accent-green"><span class="journey-time">14:00</span><h3>開會也盯得到進度</h3><p>會議開始前按 ⇧⌘P，整個視窗縮到右下角、浮在最上層。一邊看簡報，一邊看著長任務的進度條往前走。</p><span class="journey-tag">⇧⌘P 子母畫面</span></li>
+            <li class="journey-step"><span class="journey-time">17:40</span><h3>任務跑完，叫你回來</h3><p>長任務結束，工具送出的通知出現在 macOS 通知中心。點一下就回到 Localcove，看完結果，收工。</p><span class="journey-tag">網頁通知</span></li>
+          </ol>
+          <p class="journey-end">隔天早上打開 Localcove，工具已經在等你。</p>
+        </section>
         <section id="features-zh" aria-labelledby="features-title-zh">
           <div class="section-heading"><h2 class="section-label" id="features-title-zh">核心功能</h2><span class="rule" aria-hidden="true"></span></div>
           <div class="card-grid">
@@ -419,6 +446,18 @@ cat > site/index.html <<'HTML'
         <p class="hero-intro"><strong>Take localhost tools out of the tab pile.</strong>Localcove gives local AI tools, development dashboards, and self-hosted pages a dedicated Mac window that opens straight to the work.</p>
       </section>
       <main id="main-en">
+        <section class="journey" id="journey-en" aria-labelledby="journey-title-en">
+          <div class="section-heading"><h2 class="section-label" id="journey-title-en">A day with Localcove</h2><span class="rule" aria-hidden="true"></span></div>
+          <p class="journey-lead"><strong>One tool, one window, one whole day</strong>You run an AI tool on your Mac at <code>http://localhost:3000</code>. It used to hide among dozens of browser tabs. Starting today, it has a window of its own.</p>
+          <ol class="journey-steps">
+            <li class="journey-step"><span class="journey-time">08:55</span><h3>Set it up once</h3><p>Press ⌘, for Preferences, enter the tool's address as the Home URL, and choose “Save and Open Home.” From now on, opening Localcove takes you straight to the tool.</p><span class="journey-tag">⌘, Preferences</span></li>
+            <li class="journey-step accent-violet"><span class="journey-time">09:00</span><h3>The server is still warming up</h3><p>Your local service isn't running yet, but there's no error page. Localcove shows a clock and retries every 10 seconds, then switches to the tool the moment it's ready.</p><span class="journey-tag">Offline clock</span></li>
+            <li class="journey-step accent-blue"><span class="journey-time">10:30</span><h3>Links don't pull you away</h3><p>The tool's answer links to some official docs. Click it and the docs open in your default browser, while Localcove stays on the conversation you were in.</p><span class="journey-tag">Link routing</span></li>
+            <li class="journey-step accent-green"><span class="journey-time">14:00</span><h3>Keep an eye on it in meetings</h3><p>Before the meeting, press ⇧⌘P. The whole window shrinks to the lower-right corner and stays on top, so you can follow a long task while the slides play.</p><span class="journey-tag">⇧⌘P Picture in picture</span></li>
+            <li class="journey-step"><span class="journey-time">17:40</span><h3>Called back when it's done</h3><p>The long task finishes and the tool's notification appears in macOS Notification Center. One click brings you back to Localcove to check the result and call it a day.</p><span class="journey-tag">Web notifications</span></li>
+          </ol>
+          <p class="journey-end">Next morning, open Localcove. Your tool is already waiting.</p>
+        </section>
         <section id="features-en" aria-labelledby="features-title-en">
           <div class="section-heading"><h2 class="section-label" id="features-title-en">Core features</h2><span class="rule" aria-hidden="true"></span></div>
           <div class="card-grid">
@@ -467,7 +506,7 @@ cat > site/privacy/index.html <<'HTML'
   <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="https://localcove.jlab-app.cloud/privacy/">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261205.css">
+  <link rel="stylesheet" href="/assets/style-20261205-2.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
@@ -533,7 +572,7 @@ cat > site/support/index.html <<'HTML'
   <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="https://localcove.jlab-app.cloud/support/">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261205.css">
+  <link rel="stylesheet" href="/assets/style-20261205-2.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
@@ -588,7 +627,7 @@ cat > site/download/index.html <<'HTML'
   <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="https://localcove.jlab-app.cloud/download/">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261205.css">
+  <link rel="stylesheet" href="/assets/style-20261205-2.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
@@ -640,7 +679,7 @@ cat > site/404.html <<'HTML'
   <meta name="robots" content="noindex">
   <title>找不到頁面｜Localcove</title>
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261205.css">
+  <link rel="stylesheet" href="/assets/style-20261205-2.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>

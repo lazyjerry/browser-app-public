@@ -114,6 +114,17 @@ h2, h3, p { margin-top: 0; }
 h2 { margin-bottom: 4px; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.18; letter-spacing: -.035em; }
 h3 { margin: 22px 0 5px; font-size: 1.02rem; line-height: 1.45; }
 .card-heading p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.journey { margin-bottom: 46px; }
+.journey-lead { max-width: 780px; margin: 0 0 24px; font-size: 1.04rem; }
+.journey-lead strong { display: block; margin-bottom: 6px; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.18; letter-spacing: -.035em; }
+.journey-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.journey-step { display: flex; min-width: 0; flex-direction: column; padding: 20px 18px 18px; background: var(--card); border: 1px solid var(--line); border-top: 7px solid var(--accent, var(--coral)); box-shadow: 5px 5px 0 var(--shadow); }
+.journey-time { align-self: flex-start; margin-bottom: 12px; padding: 4px 8px; color: white; background: var(--accent, var(--coral)); font: 850 .74rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; }
+.journey-step:not(.accent-violet):not(.accent-blue):not(.accent-green) .journey-time { color: var(--ink); }
+.journey-step h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.journey-step p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.journey-tag { align-self: flex-start; margin-top: auto; padding: 3px 8px; border: 1px solid var(--ink); font: 750 .7rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.journey-end { margin: 20px 0 0; padding-left: 16px; border-left: 5px solid var(--green); font-weight: 850; }
 .tool-card > p:last-child, .tool-card > ul:last-child { margin-bottom: 0; }
 .tool-card ul, .tool-card ol { margin: 8px 0 0; padding-left: 1.2em; }
 .tool-card li + li { margin-top: 7px; }
@@ -183,6 +194,7 @@ a.store-button:hover { color: var(--ink); transform: translate(-1px, -1px); box-
   .hero-intro { max-width: 620px; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split-band { grid-template-columns: 1fr; }
+  .journey-steps { grid-template-columns: 1fr; gap: 12px; }
 }
 
 @media (max-width: 760px) {
@@ -206,6 +218,8 @@ a.store-button:hover { color: var(--ink); transform: translate(-1px, -1px); box-
   .policy-grid .wide, .support-grid .wide { grid-column: auto; }
   .tool-card, .language-card, .download-closing { padding: 20px; box-shadow: 4px 4px 0 var(--shadow); }
   .split-band { margin-top: 28px; }
+  .journey { margin-bottom: 32px; }
+  .journey-step { padding: 16px; box-shadow: 4px 4px 0 var(--shadow); }
   .statement { padding: 22px; box-shadow: 4px 4px 0 rgba(237, 115, 95, .42); }
   .page-hero { padding-block: 28px 22px; }
   .page-hero h1 { font-size: 2.45rem; }

@@ -27,13 +27,13 @@ Localcove 的靜態官網（`https://localcove.jlab-app.cloud/`），提供行�
 
 1. 建立 `site/assets`、`site/privacy`、`site/support`、`site/download`。缺 `site/assets/icon.png`（網站圖示）或 `site/jerry.png`（標記圖）就結束碼 1，這兩張不由腳本產生。
 2. 刪掉舊名稱的資產：`style.css`、`style-20261104.css`、`language-tabs.js`、`language-tabs-20261104.js`。
-3. 以 heredoc 寫出共用樣式 `site/assets/style-20261205.css` 與共用腳本 `site/assets/site-20261104.js`。
+3. 以 heredoc 寫出共用樣式 `site/assets/style-20261205-2.css` 與共用腳本 `site/assets/site-20261104.js`。
 4. 執行 `render-site-share-image.py site/assets/icon.png site/assets/localcove-share.png`：用 Playwright 把圖示排進固定版面，輸出 1080×1350 的分享圖。
 5. 寫出 `site/index.html`、`site/download/index.html`、`site/privacy/index.html`、`site/support/index.html`、`site/404.html`、`site/_headers`、`site/_redirects`。
 
 ### 本機驗證（test-site.sh、test-site.py）
 
-1. 靜態檢查：`jerry.png` 為 128×128、`icon.png` 為 256×256、分享圖為 1080×1350。五個頁面各自剛好引用一次標記圖、`style-20261205.css` 與 `site-20261104.js`。
+1. 靜態檢查：`jerry.png` 為 128×128、`icon.png` 為 256×256、分享圖為 1080×1350。五個頁面各自剛好引用一次標記圖、`style-20261205-2.css` 與 `site-20261104.js`。
 2. 以 `rg --pcre2` 確認 HTML 除了共用腳本沒有其他 `<script>`；舊名稱資產不得存在；`node --check` 檢查共用腳本語法。
 3. 在 `127.0.0.1:4173` 起 `python3 -m http.server` 服務 `site/`，就緒後執行 `test-site.py`。
 4. `test-site.py` 以 Playwright Chromium，對寬版（1440×900）與手機版（375×667）、中文與英文，逐頁檢查 `/`、`/download/`、`/privacy/`、`/support/`：
@@ -51,9 +51,10 @@ Localcove 的靜態官網（`https://localcove.jlab-app.cloud/`），提供行�
 ## 業務規則
 
 - `site/` 是 `update-site-content.sh` 的產物：直接改 `site/` 下的 HTML、CSS、JS、`_headers`、`_redirects`，下次執行就會被覆蓋，要改腳本裡的 heredoc。
-- 資產檔名帶日期（`style-20261205.css`、`site-20261104.js`）是快取破除用的版本號：內容一改就換新檔名，瀏覽器與 CDN 不會沿用舊快取。換名時要一起更新腳本的輸出路徑、所有頁面的引用、腳本開頭的 `rm -f` 清單，以及 `test-site.sh` 的檢查字串與舊檔名清單。
+- 資產檔名帶日期（`style-20261205-2.css`、`site-20261104.js`）是快取破除用的版本號：內容一改就換新檔名，瀏覽器與 CDN 不會沿用舊快取。換名時要一起更新腳本的輸出路徑、所有頁面的引用、腳本開頭的 `rm -f` 清單，以及 `test-site.sh` 的檢查字串與舊檔名清單。
 - 語言切換（`site-20261104.js`）：網址有 `?lang=zh-Hant` 或 `?lang=en` 時照參數；否則瀏覽器語系有 `zh` 開頭就顯示中文，其餘英文。切換時同步改 `html lang`、頁面標題與描述，並在站內連結補上 `lang` 參數（標了 `data-language-static` 的不改）。
 - 分享：首頁「分享」開對話框才載入分享圖。瀏覽器支援檔案分享（`navigator.canShare`）時才顯示原生分享按鈕，另有下載圖片連結。
+- 首頁順序：KV（hero）→「使用旅程」→ 核心功能 → 隱私與規格 → 下載。使用旅程用第二人稱、一天五個時間點（設定首頁、離線時鐘、換頁分流、子母畫面、網頁通知）串起主要流程；改功能行為時要一併檢查旅程文案還對不對。
 - 下載走 App Store 外的 Developer ID 版本：首頁 hero 與頁尾的「免費下載」連到 `/download/`；下載頁的 DMG 按鈕直接連 public repo `lazyjerry/browser-app-public` 的 GitHub Release 附件，「所有版本」連 Releases 列表。發新版時要改 `update-site-content.sh` 下載頁的版本號、DMG 連結、檔案大小與 SHA-256，以及 `test-site.py` 的 `DMG_URL`。Mac App Store 上架後再決定是否在下載頁加 App Store 連結。
 - `_headers` 對全站加上 `nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy` 與只允許同源資源的 CSP（`frame-ancestors 'none'`、`form-action 'none'`）；所以頁面只能載入共用腳本，不能有行內腳本或外部資源。
 - `_redirects` 把 `/privacy-policy`、`/privacy-policy/`、`/privacy.html` 以 301 轉到 `/privacy/`，`/support.html` 轉到 `/support/`；正式網址是有結尾斜線的版本。
