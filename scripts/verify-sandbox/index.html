@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Localcove 沙盒驗收</title>
+<style>
+  body { font: 15px/1.6 -apple-system, "PingFang TC", sans-serif; margin: 28px; }
+  section { border: 1px solid #ccc; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  button, label.btn { font: inherit; padding: 6px 14px; border-radius: 7px; border: 1px solid #888; background: #f4f4f4; cursor: pointer; }
+  #log { font: 12px ui-monospace, Menlo, monospace; white-space: pre-wrap; color: #555; }
+  video { width: 240px; border-radius: 8px; background: #000; display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Localcove 沙盒驗收</h1>
+<section><h2>1. 開啟預設瀏覽器</h2><a id="ext" href="http://127.0.0.1:4599/ext-hit">跨網站連結（應在預設瀏覽器開啟）</a></section>
+<section><h2>2. 檔案上傳</h2><input id="file" type="file"></section>
+<section><h2>3. 相機與麥克風</h2><button id="media">測試相機與麥克風</button><video id="v" autoplay muted playsinline></video></section>
+<section><h2>4. 網頁通知</h2><button id="notify">測試通知</button></section>
+<div id="log"></div>
+<script>
+  // 結果經 __baLog 印到 APP 的 stdout（只有 BROWSER_APP_DEBUG=1 時有），由 scripts/verify-sandbox.sh 判斷。
+  function log(msg) {
+    document.getElementById('log').textContent += msg + '\n';
+    if (window.__baLog) window.__baLog('[verify] ' + msg);
+  }
+  document.getElementById('file').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return log('file cancelled');
+    f.arrayBuffer().then((b) => log('file ok ' + f.name + ' ' + b.byteLength + ' bytes'), (err) => log('file error ' + err));
+  });
+  document.getElementById('media').addEventListener('click', () => {
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then((s) => {
+      document.getElementById('v').srcObject = s;
+      const v = s.getVideoTracks()[0], a = s.getAudioTracks()[0];
+      log('media ok video=' + (v && v.readyState) + ' audio=' + (a && a.readyState));
+      setTimeout(() => s.getTracks().forEach((t) => t.stop()), 4000);
+    }, (err) => log('media error ' + err.name + ' ' + err.message));
+  });
+  document.getElementById('notify').addEventListener('click', () => {
+    Notification.requestPermission().then((p) => {
+      log('notification permission ' + p);
+      if (p !== 'granted') return;
+      const n = new Notification('Localcove 沙盒驗收', { body: '點這則通知回到 APP' });
+      n.onshow = () => log('notification shown');
+      n.onclick = () => log('notification clicked');
+      n.onerror = () => log('notification error');
+    });
+  });
+  // 自動段：用 __baClick 點座標（真的使用者手勢）。
+  // 先捲到看得到的位置；剛啟動時第一次點擊可能被拿去啟用視窗，所以先空點一次。
+  window.__verifyClick = (id) => {
+    const el = document.getElementById(id);
+    el.scrollIntoView({ block: 'center' });
+    window.__baClick(5, 5);
+    setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      window.__baClick(r.left + r.width / 2, r.top + r.height / 2);
+    }, 1200);
+  };
+  log('ready');
+</script>
+</body>
+</html>

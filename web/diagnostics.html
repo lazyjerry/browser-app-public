@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>功能測試</title>
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+<style>
+  body { padding: 32px 16px 48px; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .test { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px 18px; margin: 0 0 12px; }
+  .head { display: flex; align-items: center; gap: 10px; }
+  .head strong { flex: 1; }
+  .state { font-size: 12.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .state.ok { color: var(--ok); border-color: var(--ok); }
+  .state.fail { color: var(--error); border-color: var(--error); }
+  .state.wait { color: var(--accent); border-color: var(--accent); }
+  .hint { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+  .detail { font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--muted); margin: 6px 0 0; white-space: pre-wrap; word-break: break-all; }
+  .detail:empty { display: none; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  video { display: block; width: 240px; margin-top: 10px; border-radius: 8px; background: #000; }
+  #fs { margin-top: 10px; padding: 18px; border-radius: 10px; background: var(--bg); text-align: center; }
+  #fs:fullscreen { display: grid; place-items: center; font-size: 28px; }
+  input[type=file] { font: inherit; font-size: 13px; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>功能測試</h1>
+  <p class="lead">確認網頁常用的功能在 Localcove 裡能不能用。每項按下按鈕後照提示操作，結果會顯示在右側。</p>
+
+  <section class="test" data-id="external">
+    <div class="head"><strong>開啟預設瀏覽器</strong><span class="state">未測試</span></div>
+    <p class="hint">點下面的連結，應該在預設瀏覽器開啟 example.com，Localcove 視窗留在這一頁。</p>
+    <div class="tools"><a class="btn" id="externalLink" href="https://example.com/" target="_blank" rel="noopener">開啟 example.com</a></div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="file">
+    <div class="head"><strong>檔案上傳</strong><span class="state">未測試</span></div>
+    <p class="hint">選一個檔案，確認網頁讀得到內容。檔案只在這一頁讀取，不會上傳到任何地方。</p>
+    <div class="tools"><input type="file" id="file"></div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="media">
+    <div class="head"><strong>相機與麥克風</strong><span class="state">未測試</span></div>
+    <p class="hint">第一次使用時，網頁與 macOS 會詢問是否允許。畫面預覽 5 秒後自動關閉。</p>
+    <div class="tools"><button class="btn" type="button" id="media">測試相機與麥克風</button></div>
+    <video id="video" autoplay muted playsinline hidden></video>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="notify">
+    <div class="head"><strong>網頁通知</strong><span class="state">未測試</span></div>
+    <p class="hint">送出一則測試通知，出現後點一下它，應該回到這個視窗。這一頁的通知權限只在這次開啟 APP 期間有效。</p>
+    <div class="tools"><button class="btn" type="button" id="notify">送出測試通知</button></div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="clipboard">
+    <div class="head"><strong>剪貼簿</strong><span class="state">未測試</span></div>
+    <p class="hint">寫入一段文字到剪貼簿再讀回來比對；會蓋掉剪貼簿目前的內容。</p>
+    <div class="tools"><button class="btn" type="button" id="clipboard">測試剪貼簿</button></div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="fullscreen">
+    <div class="head"><strong>網頁全螢幕</strong><span class="state">未測試</span></div>
+    <p class="hint">讓下面的區塊進入全螢幕，3 秒後自動離開（也可以按 Esc）。影片播放器的全螢幕按鈕用的是同一個功能。</p>
+    <div class="tools"><button class="btn" type="button" id="fullscreen">測試全螢幕</button></div>
+    <div id="fs">全螢幕測試區塊</div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="pip">
+    <div class="head"><strong>網頁子母畫面小視窗</strong><span class="state">未測試</span></div>
+    <p class="hint">開出可互動的置頂小視窗（Document Picture-in-Picture），網頁的「子母畫面」按鈕多半用這個。看到小視窗後可以直接關掉。</p>
+    <div class="tools"><button class="btn" type="button" id="pip">開啟小視窗</button></div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="audio">
+    <div class="head"><strong>聲音播放</strong><span class="state">未測試</span></div>
+    <p class="hint">播放 0.5 秒的嗶聲。聽得到就代表網頁可以出聲；聽不到請先確認系統音量。</p>
+    <div class="tools"><button class="btn" type="button" id="audio">播放嗶聲</button></div>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="storage">
+    <div class="head"><strong>網站資料保存</strong><span class="state">未測試</span></div>
+    <p class="hint">每次開啟這一頁會累加計數並寫入 localStorage 與 cookie。重開 APP 後再來看，數字有繼續累加就代表網站資料有保存；按偏好設定的「清除網站資料」後會歸零。</p>
+    <p class="detail"></p>
+  </section>
+
+  <section class="test" data-id="info">
+    <div class="head"><strong>環境資訊</strong><span class="state ok">已讀取</span></div>
+    <p class="hint">回報問題時可以複製這段附在信裡。</p>
+    <div class="tools"><button class="btn" type="button" id="copyInfo">複製環境資訊</button></div>
+    <p class="detail" id="info"></p>
+  </section>
+
+  <div class="actions"><a class="btn" id="back">返回偏好設定</a></div>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+$('back').href = 'settings.html?' + new URLSearchParams({ token: q.get('token') || '', back: q.get('back') || '' });
+
+// report 更新某一項的狀態：kind 是 ok、fail、wait；detail 顯示在下方。
+function report(id, kind, label, detail) {
+  const box = document.querySelector(`.test[data-id="${id}"]`);
+  const state = box.querySelector('.state');
+  state.className = 'state ' + kind;
+  state.textContent = label;
+  if (detail !== undefined) box.querySelector('.detail:not(#info)').textContent = detail;
+}
+const errText = (e) => (e && (e.name ? e.name + '：' + e.message : String(e))) || '未知錯誤';
+
+$('externalLink').addEventListener('click', () => {
+  report('external', 'wait', '已送出', '請確認預設瀏覽器有開啟 example.com；Localcove 應該停在這一頁。');
+});
+
+$('file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if (!f) { report('file', 'fail', '已取消'); return; }
+  try {
+    const buf = await f.arrayBuffer();
+    report('file', 'ok', '通過', `${f.name}，${buf.byteLength.toLocaleString()} bytes`);
+  } catch (err) {
+    report('file', 'fail', '失敗', errText(err));
+  }
+});
+
+$('media').addEventListener('click', async () => {
+  report('media', 'wait', '等待允許…', '');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    const v = stream.getVideoTracks()[0], a = stream.getAudioTracks()[0];
+    $('video').hidden = false;
+    $('video').srcObject = stream;
+    const ok = v && v.readyState === 'live' && a && a.readyState === 'live';
+    report('media', ok ? 'ok' : 'fail', ok ? '通過' : '失敗', `相機：${v ? v.label || '可用' : '無'}\n麥克風：${a ? a.label || '可用' : '無'}`);
+    setTimeout(() => { stream.getTracks().forEach((t) => t.stop()); $('video').hidden = true; }, 5000);
+  } catch (err) {
+    report('media', 'fail', '失敗', errText(err) + '\n被拒絕過的話，到「系統設定 › 隱私權與安全性 › 相機／麥克風」開啟 Localcove。');
+  }
+});
+
+$('notify').addEventListener('click', async () => {
+  if (!('Notification' in window)) { report('notify', 'fail', '不支援'); return; }
+  report('notify', 'wait', '等待允許…', '');
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { report('notify', 'fail', '未允許', `權限：${p}。請確認「系統設定 › 通知 › Localcove」已開啟。`); return; }
+  const n = new Notification('Localcove 功能測試', { body: '點這則通知回到 Localcove', tag: 'localcove-diagnostics' });
+  n.onshow = () => report('notify', 'wait', '已顯示', '通知已送出，請點一下它。');
+  n.onclick = () => report('notify', 'ok', '通過', '通知可以顯示，點擊後回到 APP。');
+  n.onerror = () => report('notify', 'fail', '失敗', '通知沒有送出。');
+});
+
+$('clipboard').addEventListener('click', async () => {
+  const text = 'Localcove 剪貼簿測試 ' + new Date().toLocaleTimeString();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    report('clipboard', 'fail', '寫入失敗', errText(err)); return;
+  }
+  try {
+    const back = await navigator.clipboard.readText();
+    report('clipboard', back === text ? 'ok' : 'fail', back === text ? '通過' : '內容不符', `寫入：${text}\n讀回：${back}`);
+  } catch (err) {
+    report('clipboard', 'ok', '可寫入', `已寫入「${text}」，可以到別的 APP 貼上確認。讀回被擋下（${errText(err)}），這跟 Safari 的行為相同。`);
+  }
+});
+
+$('fullscreen').addEventListener('click', async () => {
+  const el = $('fs');
+  if (!document.fullscreenEnabled) { report('fullscreen', 'fail', '不支援', 'document.fullscreenEnabled 是 false'); return; }
+  try {
+    await el.requestFullscreen();
+    report('fullscreen', 'ok', '通過', '已進入全螢幕。');
+    setTimeout(() => { if (document.fullscreenElement) document.exitFullscreen(); }, 3000);
+  } catch (err) {
+    report('fullscreen', 'fail', '失敗', errText(err));
+  }
+});
+
+$('pip').addEventListener('click', async () => {
+  if (!('documentPictureInPicture' in window)) { report('pip', 'fail', '不支援', '這個環境沒有 documentPictureInPicture'); return; }
+  try {
+    const win = await documentPictureInPicture.requestWindow({ width: 320, height: 180 });
+    win.document.body.style.cssText = 'margin:0;display:grid;place-items:center;height:100vh;font:15px -apple-system,sans-serif;';
+    win.document.body.textContent = 'Localcove 子母畫面小視窗';
+    report('pip', 'ok', '通過', `小視窗已開啟（${win.innerWidth}×${win.innerHeight}）。`);
+  } catch (err) {
+    report('pip', 'fail', '失敗', errText(err));
+  }
+});
+
+$('audio').addEventListener('click', async () => {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.frequency.value = 880;
+    gain.gain.value = 0.15;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+    await ctx.resume();
+    report('audio', ctx.state === 'running' ? 'ok' : 'fail', ctx.state === 'running' ? '已播放' : '失敗', `AudioContext：${ctx.state}，取樣率 ${ctx.sampleRate} Hz`);
+  } catch (err) {
+    report('audio', 'fail', '失敗', errText(err));
+  }
+});
+
+(function storage() {
+  try {
+    const n = Number(localStorage.getItem('localcove-diagnostics-count') || 0) + 1;
+    localStorage.setItem('localcove-diagnostics-count', String(n));
+    document.cookie = `localcove_diagnostics=${n}; max-age=31536000; path=/; samesite=strict`;
+    const cookie = (document.cookie.match(/localcove_diagnostics=(\d+)/) || [])[1];
+    report('storage', 'ok', '可寫入', `localStorage：第 ${n} 次開啟這一頁\ncookie：${cookie || '讀不到'}`);
+  } catch (err) {
+    report('storage', 'fail', '失敗', errText(err));
+  }
+})();
+
+const info = [
+  `User-Agent：${navigator.userAgent}`,
+  `語言：${navigator.language}`,
+  `螢幕：${screen.width}×${screen.height}，倍率 ${devicePixelRatio}`,
+  `視窗：${innerWidth}×${innerHeight}`,
+  `外觀：${matchMedia('(prefers-color-scheme: dark)').matches ? '深色' : '淺色'}`,
+  `時區：${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
+].join('\n');
+$('info').textContent = info;
+$('copyInfo').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(info);
+    $('copyInfo').textContent = '已複製';
+  } catch (err) {
+    $('copyInfo').textContent = '複製失敗';
+  }
+  setTimeout(() => { $('copyInfo').textContent = '複製環境資訊'; }, 1500);
+});
+</script>
+</body>
+</html>

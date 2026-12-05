@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>已封鎖</title>
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+<style>
+  body { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px; }
+  main { max-width: 560px; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 22px; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0 0 8px; color: var(--muted); }
+  .url { font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; margin-bottom: 12px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>這個網址已被封鎖</h1>
+  <p class="url" id="url"></p>
+  <p id="reason"></p>
+  <div class="actions">
+    <a class="btn primary" id="external" target="_blank" hidden>在預設瀏覽器開啟</a>
+    <button class="btn" id="back" hidden>上一頁</button>
+    <a class="btn" id="prefs">偏好設定</a>
+  </div>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const token = q.get('token') || '';
+const target = q.get('url') || '';
+const reason = q.get('reason') || '';
+const rule = q.get('rule') || '';
+const $ = (id) => document.getElementById(id);
+
+$('url').textContent = target;
+if (reason === 'blocklist') {
+  $('reason').innerHTML = '命中黑名單規則 <code></code>。';
+  $('reason').querySelector('code').textContent = rule;
+} else {
+  $('reason').textContent = '不在白名單內。';
+}
+// 只有「不在白名單、交給預設瀏覽器」模式才給這顆按鈕；黑名單與一律封鎖模式不提供繞道。
+if (reason === 'allowlist-external' && /^https?:\/\//i.test(target)) {
+  $('external').href = target;
+  $('external').hidden = false;
+}
+if (history.length > 1) {
+  $('back').hidden = false;
+  $('back').addEventListener('click', () => history.back());
+}
+$('prefs').href = `settings.html?${new URLSearchParams({ token, back: target })}`;
+</script>
+</body>
+</html>

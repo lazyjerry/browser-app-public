@@ -1,0 +1,36 @@
+dist/
+
+# 根目錄直接 go build 的產物（模組名 browserapp）
+/browserapp
+/browserapp.exe
+/Localcove
+/Localcove.exe
+
+# Go 測試與分析產物
+*.test
+*.out
+*.prof
+coverage.*
+
+# scripts/fetch-three.sh 建置時下載（固定版本＋SHA-256 檢查），不進版控
+web/vendor/
+
+# macOS
+.DS_Store
+._*
+
+# 編輯器與 IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# 本機環境與暫存
+.env
+.env.*
+*.log
+tmp/
+
+# Cloudflare CLI（cf、wrangler）的本機快取
+.cloudflare/
+.wrangler/

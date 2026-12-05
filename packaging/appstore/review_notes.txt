@@ -1,0 +1,17 @@
+Localcove is a dedicated window for web tools that run on the user's own Mac (for example http://localhost:3000). No account or sign-in is required, and the app collects no data.
+
+On first launch Localcove opens its default home URL, http://localhost:4546. A review device has no local server running there, so the app shows an offline clock and retries every 10 seconds. This is expected behavior.
+
+To review with real web content:
+1. Open Preferences (⌘,). The preferences page is in Traditional Chinese.
+2. The first field, 首頁網址 (Home URL), sets the address. Enter any website, for example https://www.apple.com.
+3. Click the blue button 儲存並開啟首頁 (Save and open home page) at the bottom.
+
+Other features:
+- Links to other websites open in the default browser by design; links within the same site stay in the app.
+- The menus are in Traditional Chinese.
+- Picture in picture: press ⇧⌘P, or choose 顯示 (View) › 子母畫面模式 (Picture in Picture). ⌥⌘= and ⌥⌘- resize it.
+- Always on top: 視窗 (Window) › 視窗置頂 (Always on Top).
+
+About the com.apple.security.network.server entitlement:
+Localcove uses it only for an internal HTTP server bound to 127.0.0.1 on a random port. The server provides the app's own Preferences page, offline page, and settings API to the app's WKWebView. It never listens on external interfaces and accepts no connections from other devices. Every request must carry a per-launch random token and a matching Host header (127.0.0.1:<port>). Without this entitlement the server cannot bind inside the App Sandbox, so the app cannot launch at all, regardless of the home URL.

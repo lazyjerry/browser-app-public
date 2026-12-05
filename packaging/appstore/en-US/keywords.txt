@@ -1,0 +1,1 @@
+localhost,dev tools,AI,dashboard,picture in picture,always on top,self-hosted,webui,browser

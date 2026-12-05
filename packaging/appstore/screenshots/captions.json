@@ -1,0 +1,15 @@
+{
+  "scenes": ["main", "pip", "clock", "settings"],
+  "zh-Hant": {
+    "main":     ["本機工具，值得自己的視窗", "把 localhost 上的網頁工具搬出瀏覽器，跟日常分頁分開"],
+    "pip":      ["⇧⌘P 縮成置頂小視窗", "浮在其他 APP 上，邊工作邊看進度；可載入網頁自己的精簡版"],
+    "clock":    ["工具還沒啟動也不空白", "顯示時鐘並每 10 秒重試，連上就自動回到工具"],
+    "settings": ["一頁設定完", "首頁網址、換頁行為、網址名單、外觀與視窗置頂"]
+  },
+  "en-US": {
+    "main":     ["Your localhost tools, in their own window", "Move local web tools out of the browser and away from your everyday tabs"],
+    "pip":      ["Float it with ⇧⌘P", "Keep a small window above other apps, or load the page's own compact view"],
+    "clock":    ["Never a blank page", "A clock while your tool is offline, retrying every 10 seconds"],
+    "settings": ["Set it up in one place", "Home URL, link handling, URL lists, appearance, and always on top"]
+  }
+}

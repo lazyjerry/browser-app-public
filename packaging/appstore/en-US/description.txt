@@ -1,0 +1,25 @@
+Localcove turns web tools running on your own Mac, such as a local AI app at http://localhost:3000, a dev dashboard, or a self-hosted service, into a dedicated native window, kept apart from your everyday browser tabs.
+
+● Opens straight to your tool
+Set a home URL in Preferences once, and Localcove loads it every time it starts. No more hunting through tabs.
+
+● Links go to your browser
+Links to other websites and new windows open in your default browser, so the window always stays on your tool. You can also send every navigation to the browser.
+
+● Picture in picture
+Press ⇧⌘P to shrink the window into a corner of the screen and keep it above other apps. Drag it, or resize it with ⌥⌘= and ⌥⌘-; Localcove remembers the size. If a web page offers its own picture-in-picture button, it opens an interactive floating window.
+
+● Waits for your tool
+When the home URL is unreachable, Localcove shows a clock and retries every 10 seconds, returning to your tool as soon as it starts.
+
+● Separate website data
+Cookies and sign-ins are stored separately from Safari and other browsers, and can be cleared with one click in Preferences.
+
+● More
+• Allow and block lists to limit which addresses can open
+• Always on top
+• Dark mode: follow the system, light, or dark
+• Website notifications delivered as macOS notifications
+
+● Privacy
+No accounts, no analytics, no tracking. Your settings and website data stay on your Mac.

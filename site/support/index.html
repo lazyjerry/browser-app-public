@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-title-zh="支援｜Localcove" data-title-en="Support | Localcove" data-description-zh="Localcove 開始使用、常見問題、快捷鍵與聯絡方式。" data-description-en="Localcove setup instructions, troubleshooting, keyboard shortcuts, and contact details.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>支援 Support｜Localcove</title>
+  <meta name="description" content="Localcove 開始使用、常見問題、快捷鍵與聯絡方式。">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="canonical" href="https://localcove.jlab-app.cloud/support/">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/assets/style-20261104-2.css">
+  <script src="/assets/site-20261104.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-language-copy="zh">跳到主要內容</a><a class="skip-link" href="#main" data-language-copy="en" hidden>Skip to main content</a>
+  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/privacy/">隱私權</a><a href="/support/" aria-current="page">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/" aria-current="page">Support</a></nav></div></header>
+  <div class="language-strip"><div class="site-shell language-tabs" role="tablist" aria-label="語言 / Language"><button class="language-tab" id="language-tab-zh" type="button" role="tab" aria-controls="language-panel-zh" aria-selected="true" data-language-tab="zh">繁體中文</button><button class="language-tab" id="language-tab-en" type="button" role="tab" aria-controls="language-panel-en" aria-selected="false" tabindex="-1" data-language-tab="en">English</button></div></div>
+
+  <div class="site-shell">
+    <header class="page-hero">
+      <p class="eyebrow">Localcove · Help desk</p>
+      <h1><span data-language-copy="zh">支援</span><span class="outline" data-language-copy="en" hidden>Support</span></h1>
+      <p class="intro" data-language-copy="zh">先確認本機工具已啟動、網址與埠號正確。仍有問題時，請附上 Localcove 與 macOS 版本來信。</p><p class="intro" data-language-copy="en" hidden>Make sure the local tool is running and its address and port are correct. If the issue remains, contact us with your Localcove and macOS versions.</p>
+      <p class="page-meta">macOS 13+</p>
+    </header>
+
+    <main id="main" class="language-stack">
+      <article class="language-card" id="language-panel-zh" role="tabpanel" aria-labelledby="language-tab-zh" data-language-panel="zh" tabindex="0" lang="zh-Hant-TW">
+        <div class="support-grid">
+          <section><h3>開始使用</h3><ol><li>開啟 Localcove，按 ⌘, 進入偏好設定。</li><li>在「首頁網址」輸入工具網址，例如 <code>http://localhost:3000</code>。</li><li>選擇「儲存並開啟首頁」。之後每次啟動都會先檢查並載入這個網址。</li></ol></section>
+          <section><h3>常用快捷鍵</h3><ul><li>⌘,：偏好設定</li><li>⇧⌘H：回首頁</li><li>⇧⌘O：用預設瀏覽器開啟目前頁面</li><li>⇧⌘P：切換 APP 子母畫面</li><li>⌥⌘=／⌥⌘-：調整子母畫面大小</li></ul></section>
+          <section class="wide"><h3>常見問題</h3><dl class="faq"><dt>為什麼只看到時鐘？</dt><dd>首頁目前無法連線。先確認本機服務已啟動、網址包含正確埠號，並確認使用 <code>http://</code> 或 <code>https://</code>。Localcove 每 10 秒自動重試，也可選「立即重試」。</dd><dt>為什麼連結開到其他瀏覽器？</dt><dd>跨網站連結與新視窗預設交給系統瀏覽器，讓 Localcove 留在原工具。可在偏好設定的「換頁行為」調整同網站導覽。</dd><dt>子母畫面怎麼用？</dt><dd>按 ⇧⌘P 把整個 APP 縮到右下角並置頂。網頁若使用 Document PiP，也能開可互動小視窗；macOS 版不支援網頁影片的系統 PiP。</dd><dt>網站被擋住了？</dt><dd>檢查偏好設定的白名單與黑名單。黑名單優先；白名單有內容時，未命中的網址會依設定外開或封鎖。名單只控制導覽，不會阻擋圖片、script、fetch 或 WebSocket。</dd><dt>如何登出網站或清除資料？</dt><dd>在偏好設定選擇「清除網站資料」。Cookie、localStorage、IndexedDB 與快取會立即移除，偏好設定與通知決定不受影響。</dd><dt>網站通知沒有顯示？</dt><dd>確認偏好設定內該網站已允許，再到「系統設定 › 通知 › Localcove」開啟通知。Service Worker 推播與 iframe 內通知不支援。</dd><dt>相機或麥克風不能用？</dt><dd>到「系統設定 › 隱私權與安全性」確認 Localcove 的相機與麥克風權限。權限只會在網頁提出要求後出現。</dd></dl></section>
+        </div>
+        <div class="contact-card"><h3>聯絡支援</h3><p>請寄信至 <!--email_off--><a href="mailto:service@crazyjerry.studio">service@crazyjerry.studio</a><!--/email_off-->，並附上：</p><ul><li>「Localcove › 關於 Localcove」顯示的版本</li><li>macOS 版本與 Mac 處理器類型</li><li>問題發生步驟、畫面訊息，以及網址是否為 localhost（不必寄送密碼、權杖或私人頁面內容）</li></ul></div>
+      </article>
+
+      <article class="language-card" id="language-panel-en" role="tabpanel" aria-labelledby="language-tab-en" data-language-panel="en" tabindex="0" lang="en" hidden>
+        <div class="support-grid">
+          <section><h3>Getting started</h3><ol><li>Open Localcove and press ⌘, for Preferences.</li><li>Enter your tool's address as the Home URL, such as <code>http://localhost:3000</code>.</li><li>Choose “Save and Open Home.” Localcove checks and loads this address whenever it starts.</li></ol></section>
+          <section><h3>Keyboard shortcuts</h3><ul><li>⌘, — Preferences</li><li>⇧⌘H — Go home</li><li>⇧⌘O — Open the current page in your default browser</li><li>⇧⌘P — Toggle app picture-in-picture</li><li>⌥⌘= / ⌥⌘- — Resize picture-in-picture</li></ul></section>
+          <section class="wide"><h3>FAQ</h3><dl class="faq"><dt>Why do I only see a clock?</dt><dd>The home page is unreachable. Make sure the local service is running, the port is correct, and the address uses <code>http://</code> or <code>https://</code>. Localcove retries every 10 seconds, or you can choose Retry Now.</dd><dt>Why does a link open in another browser?</dt><dd>Cross-site links and new windows go to your system browser by default, keeping Localcove on the tool. Same-site navigation can be adjusted under Navigation in Preferences.</dd><dt>How does picture-in-picture work?</dt><dd>Press ⇧⌘P to shrink the entire app into an always-on-top window in the lower-right corner. Pages using Document PiP can also open an interactive floating window. System video PiP is not supported in the macOS version.</dd><dt>Why was a page blocked?</dt><dd>Check the allow and block lists in Preferences. The block list takes priority. When an allow list is present, unmatched addresses open externally or are blocked according to your setting. These lists control navigation, not images, scripts, fetch requests, or WebSockets.</dd><dt>How do I sign out or clear website data?</dt><dd>Choose “Clear Website Data” in Preferences. Cookies, localStorage, IndexedDB, and caches are removed immediately; preferences and notification decisions remain.</dd><dt>Why are website notifications missing?</dt><dd>Make sure the site is allowed in Preferences, then enable Localcove under System Settings › Notifications. Service Worker push and notifications inside iframes are not supported.</dd><dt>Why can a site not use my camera or microphone?</dt><dd>Check Localcove under System Settings › Privacy &amp; Security. These permissions appear only after a web page requests access.</dd></dl></section>
+        </div>
+        <div class="contact-card"><h3>Contact support</h3><p>Email <!--email_off--><a href="mailto:service@crazyjerry.studio">service@crazyjerry.studio</a><!--/email_off--> with:</p><ul><li>The version shown under Localcove › About Localcove</li><li>Your macOS version and Mac processor type</li><li>Steps to reproduce, any on-screen message, and whether the address is localhost (do not send passwords, tokens, or private page contents)</li></ul></div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer"><div class="site-shell footer-wrap"><span>© 2026 Localcove</span><span class="footer-links" data-language-copy="zh"><a href="/">首頁</a><a href="/privacy/">隱私權政策</a></span><span class="footer-links" data-language-copy="en" hidden><a href="/">Home</a><a href="/privacy/">Privacy Policy</a></span></div></footer>
+  <img src="/jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>

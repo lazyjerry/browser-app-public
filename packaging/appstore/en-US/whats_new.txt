@@ -1,0 +1,1 @@
+When your home page can't be reached, you can now change its URL right on the offline screen and reconnect.

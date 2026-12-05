@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Localcove</title>
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  body { margin: 0; }
+  #stage { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
+  .checking { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 16px 18px; text-align: center; pointer-events: none; }
+  .digital { font: 600 clamp(28px, 9vmin, 64px)/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .date { color: var(--muted); font-size: clamp(12px, 2.6vmin, 16px); margin-top: 4px; }
+  .status { margin: 12px auto 0; max-width: 560px; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+  .status b { color: var(--ink); font-weight: 600; }
+  .actions { margin-top: 10px; display: inline-flex; gap: 8px; pointer-events: auto; }
+  @media (max-height: 360px) {
+    .status, .actions { display: none; }
+    .panel { padding-bottom: 8px; }
+  }
+  .home { display: flex; gap: 8px; max-width: 480px; margin: 12px auto 0; pointer-events: auto; }
+  .home input {
+    flex: 1; min-width: 0; min-height: 32px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-size: 13px;
+  }
+  .msg { margin: 6px 0 0; min-height: 1.5em; font-size: 12.5px; color: var(--muted); }
+  .msg.error { color: var(--error); }
+  @media (max-height: 360px) {
+    .home, .msg { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="checking" id="checking">連線中…</div>
+<canvas id="stage" hidden></canvas>
+<div class="panel" id="panel" hidden>
+  <div class="digital" id="digital">--:--:--</div>
+  <div class="date" id="date"></div>
+  <p class="status" id="status"></p>
+  <div class="actions">
+    <button class="btn primary" id="retry">立即重試</button>
+    <a class="btn" id="prefs">偏好設定</a>
+  </div>
+  <form class="home" id="homeForm" novalidate hidden>
+    <input type="url" id="homeURL" aria-label="首頁網址" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+    <button class="btn primary" type="submit">儲存並重新連線</button>
+  </form>
+  <p class="msg" id="msg" role="status" hidden></p>
+</div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const token = q.get('token') || '';
+const target = q.get('target') || '';
+const RETRY_SECONDS = 10;
+
+const $ = (id) => document.getElementById(id);
+$('prefs').href = `settings.html?${new URLSearchParams({ token, back: target })}`;
+
+let clockStarted = false;
+let countdown = 0;
+let timer = null;
+// 檢查中再按「立即重試」不另開一輪，否則會多出一條倒數計時。
+let checking = false;
+
+async function check() {
+  if (checking) return;
+  checking = true;
+  clearTimeout(timer);
+  $('status').textContent = '正在重新連線…';
+  let result = { ok: false, error: '無法檢查連線' };
+  try {
+    const res = await fetch(`/api/probe?${new URLSearchParams({ token, url: target })}`, { cache: 'no-store' });
+    result = await res.json();
+  } catch {}
+  if (result.ok) {
+    // replace：不在上一頁紀錄留下離線頁，避免按上一頁又被轉回去。
+    location.replace(target);
+    return;
+  }
+  await showOffline(result.error || '');
+  checking = false;
+  countdown = RETRY_SECONDS;
+  tick();
+}
+
+function tick() {
+  const host = escapeHTML(target);
+  $('status').innerHTML = `無法連線到 <b>${host}</b>，${countdown} 秒後重試`;
+  if (countdown-- <= 0) { check(); return; }
+  timer = setTimeout(tick, 1000);
+}
+
+async function showOffline(error) {
+  $('checking').hidden = true;
+  $('panel').hidden = false;
+  $('stage').hidden = false;
+  $('status').title = error;
+  if (clockStarted) return;
+  clockStarted = true;
+  startDigital();
+  loadHome();
+  // three.js 只有離線時才需要，連得上時不載入這 700KB。
+  try {
+    const { startClock } = await import('./clock.js');
+    startClock($('stage'));
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function startDigital() {
+  const timeFmt = new Intl.DateTimeFormat('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const dateFmt = new Intl.DateTimeFormat('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+  const draw = () => {
+    const now = new Date();
+    $('digital').textContent = timeFmt.format(now);
+    $('date').textContent = dateFmt.format(now);
+    setTimeout(draw, 1000 - (Date.now() % 1000));
+  };
+  draw();
+}
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// 首頁網址失效時直接在這裡改：只送首頁網址（伺服器以目前設定為底合併，這頁開著時從選單切換的置頂不會被舊值蓋掉），
+// 存好後用新網址重新走一次閘門頁。token 不對讀不到設定時不顯示表單，改走偏好設定。
+let config = null;
+const showMsg = (text, error) => { $('msg').hidden = !text; $('msg').textContent = text; $('msg').className = 'msg' + (error ? ' error' : ''); };
+
+async function loadHome() {
+  try {
+    const res = await fetch(`/api/config?${new URLSearchParams({ token })}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    config = await res.json();
+  } catch { return; }
+  $('homeURL').value = config.homeURL || '';
+  $('homeForm').hidden = false;
+}
+
+$('homeForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!config) return;
+  showMsg('儲存中…');
+  let data = {};
+  let ok = false;
+  try {
+    const res = await fetch(`/api/config?${new URLSearchParams({ token })}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ homeURL: $('homeURL').value }),
+    });
+    data = await res.json().catch(() => ({}));
+    ok = res.ok;
+  } catch {}
+  if (!ok) { showMsg(data.error || '儲存失敗', true); return; }
+  location.replace(`offline.html?${new URLSearchParams({ token, target: data.homeURL })}`);
+});
+
+$('retry').addEventListener('click', check);
+// 只接受 http/https 目標；token 不對時 /api/probe 會回 403，畫面停在離線狀態。
+if (/^https?:\/\//i.test(target)) check();
+else showOffline('').then(() => { $('status').textContent = '沒有指定網址，請到偏好設定填寫首頁網址。'; });
+</script>
+</body>
+</html>

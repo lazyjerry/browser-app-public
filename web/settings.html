@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>偏好設定</title>
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+<style>
+  body { padding: 32px 16px 48px; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px 18px; margin: 0 0 16px; }
+  legend { padding: 0 6px; font-weight: 600; }
+  label.field { display: block; margin-top: 12px; }
+  label.field:first-of-type { margin-top: 0; }
+  label.field span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], input[type=url], input[type=number] {
+    width: 100%; min-height: 34px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit;
+  }
+  .row { display: flex; gap: 12px; }
+  .row > label { flex: 1; }
+  .radio { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; cursor: pointer; }
+  .radio:first-of-type { margin-top: 0; }
+  .radio input { margin-top: 4px; accent-color: var(--accent); }
+  .radio small { display: block; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 8px; }
+  .msg { margin-right: auto; font-size: 13px; }
+  .msg.error { color: var(--error); }
+  .msg.ok { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  textarea {
+    width: 100%; min-height: 84px; padding: 6px 10px; border-radius: 8px; resize: vertical;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .radio.inline { display: inline-flex; margin: 0 16px 0 0; }
+  details { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  details summary { cursor: pointer; }
+  details code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+  details td:last-child { font-family: inherit; text-align: left; padding-left: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>偏好設定</h1>
+  <p class="lead">設定會存在本機，下次開啟 APP 時直接載入首頁網址。</p>
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>首頁</legend>
+      <label class="field"><span>首頁網址</span>
+        <input type="url" id="homeURL" required placeholder="https://example.com" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="hint">網址連不上時會顯示離線時鐘，並每 10 秒自動重試。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>開啟時的視窗</legend>
+      <label class="radio"><input type="radio" name="startupWindow" value="maximized">
+        <span>滿版<small>鋪滿螢幕可用範圍，保留選單列與 Dock。</small></span></label>
+      <label class="radio"><input type="radio" name="startupWindow" value="normal">
+        <span>一般視窗<small>還原上次的位置與大小。</small></span></label>
+      <p class="hint">下次開啟 APP 時生效。需要真正的全螢幕時，可用 ⌃⌘F。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>視窗置頂</legend>
+      <label class="radio"><input type="checkbox" id="alwaysOnTop">
+        <span>永遠浮在其他 APP 的視窗上<small>切到別的 APP 時視窗也不會被蓋住。</small></span></label>
+      <p class="hint">儲存後立即生效。也可從選單「視窗 › 視窗置頂」切換。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>外觀</legend>
+      <label class="radio inline"><input type="radio" name="theme" value="auto"><span>自動</span></label>
+      <label class="radio inline"><input type="radio" name="theme" value="light"><span>淺色</span></label>
+      <label class="radio inline"><input type="radio" name="theme" value="dark"><span>深色</span></label>
+      <p class="hint">自動會跟隨系統設定。網頁也會收到對應的深淺色偏好（網站有支援深色模式時才會變）。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>換頁行為</legend>
+      <label class="radio"><input type="radio" name="navPolicy" value="cross-origin">
+        <span>同網站留在 APP，其他網站開啟預設瀏覽器<small>適合需要登入、在站內換頁的網站。</small></span></label>
+      <label class="radio"><input type="radio" name="navPolicy" value="all">
+        <span>任何換頁都開啟預設瀏覽器<small>APP 只顯示首頁這一頁。</small></span></label>
+      <p class="hint">開新視窗（target=_blank、window.open）一律交給預設瀏覽器；表單送出與網站自己的重新導向留在 APP 內。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>網址名單</legend>
+      <label class="field"><span>黑名單（一行一條，命中就封鎖，優先於白名單）</span>
+        <textarea id="blocklist" spellcheck="false" placeholder="**.ads.example.com&#10;example.com/admin/**&#10;example.com/search?q=*bad*"></textarea>
+      </label>
+      <label class="field"><span>白名單（一行一條，留空代表不限制）</span>
+        <textarea id="allowlist" spellcheck="false" placeholder="localhost:4546&#10;**.example.com"></textarea>
+      </label>
+      <p class="hint" style="margin-top:12px">不在白名單的網址：</p>
+      <label class="radio"><input type="radio" name="allowlistMode" value="external">
+        <span>點擊時交給預設瀏覽器<small>重新導向或網頁自己換頁時改顯示封鎖頁，頁面上可手動在預設瀏覽器開啟。</small></span></label>
+      <label class="radio"><input type="radio" name="allowlistMode" value="block">
+        <span>一律封鎖<small>不交給預設瀏覽器；iframe 也一併擋下。</small></span></label>
+      <details>
+        <summary>規則寫法</summary>
+        <p>格式：<code>[http(s)://]網域[:埠][/路徑][?參數]</code>，# 開頭為註解。只比對 http、https 網址。</p>
+        <table>
+          <tr><td><code>example.com</code></td><td>只有 example.com，任何路徑與參數</td></tr>
+          <tr><td><code>*.example.com</code></td><td>一層子網域，例如 a.example.com（不含 a.b.example.com 與 example.com）</td></tr>
+          <tr><td><code>**.example.com</code></td><td>example.com 本身與任意層子網域</td></tr>
+          <tr><td><code>example.com/docs/*</code></td><td>/docs/ 下一層，例如 /docs/a（不含 /docs/a/b）</td></tr>
+          <tr><td><code>example.com/docs/**</code></td><td>/docs 本身與底下任意層</td></tr>
+          <tr><td><code>example.com/search?q=*</code></td><td>帶 q 參數的 /search；多個參數用 &amp; 連接，每一個都要有，順序不拘</td></tr>
+          <tr><td><code>localhost:4546</code></td><td>指定埠號；省略代表任何埠</td></tr>
+        </table>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>子母畫面</legend>
+      <label class="field"><span>子母畫面網址（選填）</span>
+        <input type="url" id="pipURL" placeholder="留空則沿用目前頁面，例如 http://localhost:4546/?pip=1" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="row">
+        <label class="field"><span>寬度</span><input type="number" id="pipWidth" min="240" max="2000" step="10"></label>
+        <label class="field"><span>高度</span><input type="number" id="pipHeight" min="160" max="2000" step="10"></label>
+      </div>
+      <p class="hint">子母畫面模式會把視窗縮到螢幕右下角並浮在其他視窗上，可拖曳邊框或用快捷鍵放大縮小，離開時記住最後的大小。網頁自己的子母畫面按鈕若使用 Document PiP，也會開成可互動的置頂小視窗。</p>
+    </fieldset>
+
+    <fieldset id="notifyBox">
+      <legend>網站通知</legend>
+      <table id="notifyList"></table>
+      <p class="hint">網站第一次要求傳送通知時，APP 會先詢問；允許後通知會顯示在 macOS 通知中心。移除後該網站下次會重新詢問（儲存後生效）。整個 APP 的通知開關在「系統設定 › 通知」。</p>
+    </fieldset>
+
+    <fieldset id="dataBox">
+      <legend>網站資料</legend>
+      <div class="actions" style="justify-content:flex-start;margin-top:0">
+        <button class="btn" type="button" id="clearData">清除網站資料</button>
+        <span class="msg" id="dataMsg" role="status"></span>
+      </div>
+      <p class="hint">清除所有網站的 cookie、localStorage、IndexedDB 與快取，立即生效、不用按儲存；之後各網站都要重新登入。偏好設定與網站通知權限不受影響。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>功能測試</legend>
+      <div class="actions" style="justify-content:flex-start;margin-top:0">
+        <a class="btn" id="diagnostics">開啟功能測試</a>
+      </div>
+      <p class="hint">逐項確認網頁常用的功能在 Localcove 裡能不能用：開啟預設瀏覽器、檔案上傳、相機與麥克風、通知、剪貼簿、全螢幕、子母畫面小視窗、聲音與網站資料保存。回報問題時也可以從這裡複製環境資訊。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>快捷鍵</legend>
+      <table id="keys"></table>
+    </fieldset>
+
+    <div class="actions">
+      <span class="msg" id="msg" role="status"></span>
+      <a class="btn" id="back">返回</a>
+      <button class="btn primary" type="submit">儲存並開啟首頁</button>
+    </div>
+  </form>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const token = q.get('token') || '';
+const back = q.get('back') || '';
+const $ = (id) => document.getElementById(id);
+const form = $('form');
+const msg = (text, kind) => { $('msg').textContent = text; $('msg').className = 'msg ' + (kind || ''); };
+const gate = (url) => `offline.html?${new URLSearchParams({ token, target: url })}`;
+
+const isWin = /Windows/i.test(navigator.userAgent);
+const keys = isWin
+  ? [['偏好設定', 'Ctrl+,'], ['重新載入', 'F5'], ['回首頁', 'Alt+Home'], ['上一頁／下一頁', 'Alt+←／→'], ['在預設瀏覽器開啟', 'Ctrl+Shift+O'], ['子母畫面模式', 'Ctrl+Shift+P'], ['放大／縮小子母畫面', 'Ctrl+Alt+=／Ctrl+Alt+-']]
+  : [['偏好設定', '⌘,'], ['重新載入', '⌘R'], ['回首頁', '⇧⌘H'], ['上一頁／下一頁', '⌘[／⌘]'], ['在預設瀏覽器開啟', '⇧⌘O'], ['子母畫面模式', '⇧⌘P'], ['放大／縮小子母畫面', '⌥⌘=／⌥⌘-'], ['全螢幕', '⌃⌘F']];
+$('keys').innerHTML = keys.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+// 網站通知權限只有 macOS 由 APP 管理；Windows 交給 WebView2。網站來源是網頁給的字串，一律用 textContent。
+let notifications = {};
+if (isWin) $('notifyBox').hidden = true;
+function renderNotifications() {
+  const list = $('notifyList');
+  list.replaceChildren();
+  const origins = Object.keys(notifications).sort();
+  if (!origins.length) {
+    const td = list.insertRow().insertCell();
+    td.textContent = '還沒有網站要求過通知。';
+    td.style.color = 'var(--muted)';
+    return;
+  }
+  for (const origin of origins) {
+    const row = list.insertRow();
+    row.insertCell().textContent = origin;
+    const state = row.insertCell();
+    state.textContent = notifications[origin] === 'granted' ? '已允許' : '已封鎖';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn';
+    remove.textContent = '移除';
+    remove.addEventListener('click', () => { delete notifications[origin]; renderNotifications(); });
+    state.append(' ', remove);
+  }
+}
+
+let current = null;
+async function load() {
+  const res = await fetch(`/api/config?token=${encodeURIComponent(token)}`);
+  if (!res.ok) { msg('無法讀取設定（請從選單重新開啟偏好設定）', 'error'); return; }
+  current = await res.json();
+  $('homeURL').value = current.homeURL;
+  $('pipURL').value = current.pipURL || '';
+  $('pipWidth').value = current.pipWidth;
+  $('pipHeight').value = current.pipHeight;
+  form.navPolicy.value = current.navPolicy;
+  form.startupWindow.value = current.startupWindow;
+  form.theme.value = current.theme;
+  form.allowlistMode.value = current.allowlistMode;
+  $('allowlist').value = (current.allowlist || []).join('\n');
+  $('blocklist').value = (current.blocklist || []).join('\n');
+  $('alwaysOnTop').checked = !!current.alwaysOnTop;
+  notifications = { ...(current.notifications || {}) };
+  renderNotifications();
+  $('back').href = back ? gate(back) : gate(current.homeURL);
+}
+
+const lines = (id) => $(id).value.split('\n');
+// 外觀先在這一頁預覽，儲存後才套用到 APP 視窗。
+form.addEventListener('change', (e) => { if (e.target.name === 'theme') document.documentElement.dataset.theme = e.target.value; });
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!current) { msg('無法讀取設定（請從選單重新開啟偏好設定）', 'error'); return; }
+  const fields = {
+    homeURL: $('homeURL').value,
+    navPolicy: form.navPolicy.value,
+    startupWindow: form.startupWindow.value,
+    pipURL: $('pipURL').value,
+    pipWidth: Number($('pipWidth').value),
+    pipHeight: Number($('pipHeight').value),
+    theme: form.theme.value,
+    allowlist: lines('allowlist'),
+    blocklist: lines('blocklist'),
+    allowlistMode: form.allowlistMode.value,
+    alwaysOnTop: $('alwaysOnTop').checked,
+    notifications,
+  };
+  // 只送這一頁改過的欄位，伺服器以目前設定為底合併：頁面開著時從選單切換置頂、子母畫面記住的大小不會被載入時的舊值蓋掉。
+  const body = Object.fromEntries(Object.entries(fields).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(current[k])));
+  msg('儲存中…');
+  let data = {};
+  let ok = false;
+  try {
+    const res = await fetch(`/api/config?token=${encodeURIComponent(token)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    data = await res.json().catch(() => ({}));
+    ok = res.ok;
+  } catch {}
+  if (!ok) { msg(data.error || '儲存失敗', 'error'); return; }
+  msg('已儲存', 'ok');
+  location.href = gate(data.homeURL);
+});
+
+// 清除網站資料只有 macOS 支援；Windows 暫不發布，不顯示。
+if (isWin) $('dataBox').hidden = true;
+$('clearData').addEventListener('click', async () => {
+  if (!confirm('確定要清除所有網站資料嗎？各網站都需要重新登入。')) return;
+  const out = $('dataMsg');
+  const show = (text, kind) => { out.textContent = text; out.className = 'msg ' + (kind || ''); };
+  $('clearData').disabled = true;
+  show('清除中…');
+  try {
+    const res = await fetch(`/api/clear-data?token=${encodeURIComponent(token)}`, { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { show(data.error || '清除失敗', 'error'); return; }
+    show('已清除', 'ok');
+  } catch (e) {
+    show('清除失敗', 'error');
+  } finally {
+    $('clearData').disabled = false;
+  }
+});
+
+$('diagnostics').href = 'diagnostics.html?' + new URLSearchParams({ token, back });
+
+load();
+</script>
+</body>
+</html>

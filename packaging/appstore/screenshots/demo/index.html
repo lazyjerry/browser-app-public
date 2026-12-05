@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench · local AI</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --ink:#1c1e21; --muted:#6b7079; --line:#e4e6ea; --accent:#0a7c6f; --soft:#e8f4f2; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --panel:#1f2226; --ink:#eceef1; --muted:#9aa0a8; --line:#2d3136; --accent:#4fd1bd; --soft:#1d2f2c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100vh; display:flex; background:var(--bg); color:var(--ink); font:14px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  aside { width:230px; border-right:1px solid var(--line); padding:18px 14px; display:flex; flex-direction:column; gap:4px; }
+  .brand { font-weight:700; font-size:15px; margin:0 6px 14px; display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--soft); }
+  .new { margin:0 0 12px; padding:8px 10px; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; text-align:center; }
+  .item { padding:7px 10px; border-radius:8px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item.on { background:var(--panel); color:var(--ink); border:1px solid var(--line); }
+  .group { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:12px 10px 4px; }
+  main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:14px 24px; border-bottom:1px solid var(--line); }
+  .model { padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--panel); font-size:13px; }
+  .status { color:var(--muted); font-size:13px; } .status b { color:var(--accent); font-weight:600; }
+  .chat { flex:1; overflow:hidden; padding:26px 0; }
+  .msg { max-width:720px; margin:0 auto 18px; padding:0 24px; display:flex; gap:12px; }
+  .av { flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:700; }
+  .me .av { background:#dfe3ea; color:#3b4250; } .ai .av { background:var(--soft); color:var(--accent); }
+  .bubble { flex:1; } .me .bubble { color:var(--ink); font-weight:500; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card ul { margin:6px 0 0; padding-left:18px; } .card li { margin:3px 0; }
+  code { font:12.5px ui-monospace, Menlo, monospace; background:var(--soft); padding:1px 5px; border-radius:5px; }
+  .meta { color:var(--muted); font-size:12px; margin-top:6px; }
+  .input { margin:0 auto 22px; width:min(720px, calc(100% - 48px)); display:flex; gap:10px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--muted); }
+  .input span { flex:1; } .send { width:30px; height:30px; border-radius:9px; background:var(--accent); }
+  /* 子母畫面精簡版 */
+  body.pip { display:block; padding:16px 18px; }
+  body.pip aside, body.pip main { display:none; }
+  .mini { display:none; } body.pip .mini { display:block; }
+  .mini h2 { margin:0 0 12px; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .job { margin:0 0 12px; } .job .row { display:flex; justify-content:space-between; font-size:13px; }
+  .bar { height:7px; border-radius:4px; background:var(--line); margin-top:5px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); border-radius:4px; }
+  .mini .meta { margin-top:2px; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="dot"></span>Workbench</div>
+  <div class="new">+ New chat</div>
+  <div class="group">Today</div>
+  <div class="item on">Summarize build logs</div>
+  <div class="item">Draft release notes</div>
+  <div class="item">Explain the cache bug</div>
+  <div class="group">Previous 7 days</div>
+  <div class="item">SQL for weekly report</div>
+  <div class="item">Rename variables in parser</div>
+  <div class="item">Translate onboarding copy</div>
+  <div class="item">Regex for log timestamps</div>
+</aside>
+<main>
+  <div class="top"><span class="model">local-8b · on this Mac</span><span class="status"><b>●</b> localhost:4599 · 41 tok/s</span></div>
+  <div class="chat">
+    <div class="msg me"><div class="av">You</div><div class="bubble">Summarize today's build logs and tell me what failed.</div></div>
+    <div class="msg ai"><div class="av">AI</div><div class="bubble"><div class="card">
+      <strong>3 of 128 jobs failed</strong>, all in the same package:
+      <ul>
+        <li><code>parser_test</code> timed out after 120 s on the large fixture.</li>
+        <li><code>lint</code> flagged two unused imports in <code>cache.go</code>.</li>
+        <li><code>e2e/login</code> failed once and passed on retry; likely flaky.</li>
+      </ul>
+      <div class="meta">Read 4 log files · 2.1 s</div>
+    </div></div></div>
+    <div class="msg me"><div class="av">You</div><div class="bubble">Draft a fix for the timeout.</div></div>
+    <div class="msg ai"><div class="av">AI</div><div class="bubble"><div class="card">Split the large fixture into four smaller cases and run them in parallel with <code>t.Parallel()</code>. Total runtime drops from about 130 s to 35 s, well under the 120 s limit.<div class="meta">Generating patch…</div></div></div></div>
+  </div>
+  <div class="input"><span>Ask anything about your project…</span><div class="send"></div></div>
+</main>
+<div class="mini">
+  <h2><span class="dot"></span>Workbench · running</h2>
+  <div class="job"><div class="row"><span>Indexing project docs</span><span>72%</span></div><div class="bar"><i style="width:72%"></i></div><div class="meta">1,844 of 2,560 files</div></div>
+  <div class="job"><div class="row"><span>Generating patch</span><span>45%</span></div><div class="bar"><i style="width:45%"></i></div><div class="meta">parser_test · 41 tok/s</div></div>
+  <div class="job"><div class="row"><span>Running tests</span><span>queued</span></div><div class="bar"><i style="width:0"></i></div></div>
+</div>
+<script>if (new URLSearchParams(location.search).get('pip') === '1') document.body.className = 'pip';</script>
+</body>
+</html>
