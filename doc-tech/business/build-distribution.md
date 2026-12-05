@@ -9,6 +9,7 @@ sources:
   - scripts/make-icons.sh
   - scripts/makeicon/main.go
   - scripts/install-mac.sh
+  - scripts/install-release.sh
   - scripts/setup-notarization.sh
   - scripts/notarize-mac.sh
   - scripts/preflight-mac.sh
@@ -33,6 +34,7 @@ adr:
 - 本機試用：`scripts/build-mac.sh`、`scripts/install-mac.sh`；Windows 交叉編譯：`scripts/build-windows.sh`。
 - 換圖示：`scripts/make-icons.sh [master.png]`。
 - 第一次正式散布：`scripts/setup-notarization.sh`（互動精靈）；之後每次發布：`scripts/notarize-mac.sh --profile <設定檔>`。
+- 使用者安裝或更新發布版：`scripts/install-release.sh [--yes]`（README「透過 AI 安裝」的提示詞也只呼叫這支）。
 - 對任何 `.app` 做送審前檢查：`scripts/preflight-mac.sh [.app]`；`notarize-mac.sh`、`package-mas.sh` 也會自動呼叫。
 
 ## 流程
@@ -89,6 +91,14 @@ adr:
 6. `stapler staple`、`stapler validate`、`spctl --assess`，最後依 `CFBundleShortVersionString` 輸出 `dist/macos/Localcove-<版本>.zip`。
 7. 把已裝訂的 App 與「應用程式」捷徑做成 `dist/macos/Localcove-<版本>.dmg`（HFS+、UDZO），用同一張憑證加時間戳簽章，再送公證；不是 `Accepted` 就印 log 並結束碼 1。通過後 `stapler staple`、`stapler validate`、`spctl --assess --type open`，最後印出 zip 與 DMG 的 SHA-256。
 
+### 使用者安裝發布版（install-release.sh）
+
+1. `sw_vers` 主版本低於 13 就結束碼 1。
+2. 沒設 `LOCALCOVE_DMG_URL` 時查 GitHub API 的 `lazyjerry/browser-app-public` 最新 Release，取第一個 `.dmg` 附件網址；查不到或沒有 DMG 就結束碼 1。
+3. 下載到暫存目錄，`spctl --type open` 要通過且是 `Notarized Developer ID`；掛載後 App 也要通過 `spctl --type execute`，Bundle ID 要是 `cloud.jlab-app.localcove`，任一項不符就不安裝。
+4. Localcove 正在執行（`pgrep -x Localcove`）時：有 `--yes` 直接以 bundle id 結束它；沒有就在終端機詢問，非互動模式直接結束碼 1，請使用者確認後加 `--yes` 重跑。5 秒內沒結束也結束碼 1。
+5. `/Applications/Localcove.app` 已存在且 Bundle ID 相同才刪掉舊版；Bundle ID 不同就不覆蓋。`ditto` 複製後卸載 DMG，`open` 開啟。
+
 ## 業務規則
 
 - Developer ID 版與 MAS 版共用同一份 entitlements（含沙盒），ad-hoc 建置也套用，本機測試才跟正式版一致（ADR 0006、0015）。
@@ -102,6 +112,7 @@ adr:
 - three.js 不能升到 r171 以上：之後的 `three.module.min.js` 會再 import `three.core.min.js`，單檔內嵌會壞（ADR 0004）。
 - Windows 圖示資源 ID 固定為 1，`platform_windows.go` 以 `IconId` 載入。
 - 公證帳密只存在鑰匙圈的 notarytool 設定檔，不寫進腳本、`.env` 或版控。
+- `install-release.sh` 以 curl 下載，DMG 不帶隔離標記，裝好的 App 不會被 App Translocation；偏好設定與網站資料在沙盒容器，重裝不受影響。
 
 ## 例外與平台差異
 
@@ -122,6 +133,8 @@ adr:
 | `COPYRIGHT` | 寫入 `NSHumanReadableCopyright`；含個人姓名，不進版控 | `.env` 的 `ASC_COPYRIGHT`，都沒有就不加 |
 | `NOTARY_PROFILE` | notarytool 設定檔名稱 | `notarize-mac.sh` 無預設；`setup-notarization.sh` 為 `localcove-notary` |
 | `INSTALL_DIR` | `install-mac.sh` 的安裝位置 | `/Applications` |
+| `LOCALCOVE_DMG_URL` | `install-release.sh` 的 DMG 網址 | GitHub Releases 最新版的 DMG |
+| `install-release.sh --yes` | 執行中時直接結束再更新 | 詢問，非互動就停下 |
 | `build-mac.sh --universal`／`--sign` | universal binary／正式簽章身分 | 本機架構／ad-hoc |
 | `notarize-mac.sh --sign`／`--skip-build` | 指定 Developer ID 身分／公證現有成品 | 自動找唯一一張／重新建置 |
 | `packaging/entitlements.plist` | app-sandbox、network.client、network.server、files.user-selected.read-only、device.camera、device.audio-input | 全開 |
@@ -138,6 +151,7 @@ adr:
 | `scripts/fetch-three.sh` 的 `sum` | 下載並驗證 three.js |
 | `scripts/make-icons.sh`、`scripts/makeicon/main.go` 的 `render` | 圖示裁切、縮放與各平台輸出 |
 | `scripts/install-mac.sh` | 安裝到本機 |
+| `scripts/install-release.sh` | 使用者下載並安裝已公證的發布版 |
 | `scripts/setup-notarization.sh` 的 `devid_identity`、`profile_ok` | 公證一次性準備精靈 |
 | `scripts/notarize-mac.sh` | 正式簽章、公證、staple、輸出 zip 與 DMG |
 | `scripts/preflight-mac.sh` 的 `pass`、`fail`、`warn` | 送審與發布前檢查 |

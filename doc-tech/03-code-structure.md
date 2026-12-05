@@ -1,6 +1,6 @@
 ---
 title: 程式碼結構
-updated: 2026-11-12
+updated: 2026-12-05
 sources:
   - main.go
   - app.go
@@ -109,7 +109,7 @@ macOS 的原生事件經 cgo 匯出的回呼回到 Go：`goDecideNavigation`、`
 
 | 分群 | 腳本 |
 |---|---|
-| 檢查與建置 | `check.sh`、`build-mac.sh`、`build-windows.sh`、`fetch-three.sh`、`make-icons.sh`（`makeicon/`）、`install-mac.sh` |
+| 檢查與建置 | `check.sh`、`build-mac.sh`、`build-windows.sh`、`fetch-three.sh`、`make-icons.sh`（`makeicon/`）、`install-mac.sh`、`install-release.sh` |
 | App Store 外散布 | `setup-notarization.sh`、`notarize-mac.sh`、`preflight-mac.sh` |
 | Mac App Store | `setup-mas.sh`、`mas-signing.sh`、`package-mas.sh`、`asc-metadata.sh`、`asc-screenshots.sh`、`make-screenshots.sh`、`asc-submit.sh`、`verify-sandbox.sh`（`verify-sandbox/`）、`lib/asc-api.sh`、`lib/window-id.swift` |
 | 產品官網 | `deploy-site.sh`、`update-site-content.sh`、`test-site.sh`、`test-site.py`、`render-site-share-image.py` |
