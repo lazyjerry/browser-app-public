@@ -7,6 +7,10 @@
 
 設計決策與踩過的坑見 [docs/adr/](docs/adr/README.md)，進度見 [docs/tasks.md](docs/tasks.md)。
 
+## 下載安裝（macOS）
+
+到 [Releases](https://github.com/lazyjerry/browser-app-public/releases/latest) 下載 `Localcove-<版本>.dmg`，打開後把 Localcove 拖進「應用程式」。App 與 DMG 都以 Developer ID 簽章並經 Apple 公證，需要 macOS 13.0 以上（Apple 晶片與 Intel 皆可）。沒有自動更新，新版請回 Releases 下載覆蓋。
+
 ## 功能
 
 | 功能 | 說明 |
