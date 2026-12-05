@@ -9,7 +9,36 @@
 
 ## 下載安裝（macOS）
 
-到 [Releases](https://github.com/lazyjerry/browser-app-public/releases/latest) 下載 `Localcove-<版本>.dmg`，打開後把 Localcove 拖進「應用程式」。App 與 DMG 都以 Developer ID 簽章並經 Apple 公證，需要 macOS 13.0 以上（Apple 晶片與 Intel 皆可）。沒有自動更新，新版請回 Releases 下載覆蓋。
+需要 macOS 13.0 以上，Apple 晶片與 Intel 皆可。App 與 DMG 都以 Developer ID 簽章並經 Apple 公證。沒有自動更新，新版用下面任一種方式重裝即可，偏好設定與網站資料會保留。
+
+### 透過 AI 安裝
+
+把下面這段提示詞貼給 Claude Code、Codex 這類可以執行指令的 AI 工具。它會下載安裝腳本、先讀過內容、檢查需求、在需要時問你，再只執行這個腳本安裝。更新到新版時，同一段提示詞再貼一次即可。
+
+```text
+請幫我在這台 Mac 安裝 Localcove（替本機網頁工具開專屬視窗的 App），照下列步驟做：
+
+1. 下載安裝腳本：curl -fsSL https://raw.githubusercontent.com/lazyjerry/browser-app-public/main/scripts/install-release.sh -o /tmp/localcove-install.sh
+   先讀過腳本內容，確認它只做檔頭說明的事（從 GitHub Releases 下載最新 DMG、確認 Apple 公證、複製到「應用程式」並開啟），再繼續。
+2. 檢查需求：macOS 13 以上（sw_vers -productVersion）。不符合就停下來告訴我，不要自行安裝其他東西或略過檢查。
+3. 問我：用 pgrep -x Localcove 看 Localcove 是否正在執行；正在執行就先問我能不能結束它，我同意才在下一步加 --yes。
+4. 執行：bash /tmp/localcove-install.sh（我同意結束時加 --yes）。只執行這個腳本，不要修改它，也不要改動下載的 DMG 或 App。
+5. 驗證並回報：執行 spctl -a -vv /Applications/Localcove.app、pgrep -x Localcove，回報是否經 Apple 公證、是否正在執行，以及安裝的版本。
+6. 提醒我：按 ⌘, 開啟偏好設定，在「首頁網址」填入本機工具的網址，這一步要我自己操作。
+```
+
+不透過 AI 也可以自己跑同一個腳本：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lazyjerry/browser-app-public/main/scripts/install-release.sh -o /tmp/localcove-install.sh
+bash /tmp/localcove-install.sh
+```
+
+### 手動下載 DMG
+
+1. 到 [Releases](https://github.com/lazyjerry/browser-app-public/releases/latest) 下載 `Localcove-<版本>.dmg`；也可以用 `gh release download --repo lazyjerry/browser-app-public --pattern '*.dmg'`
+2. 打開 DMG，把 Localcove 拖進「應用程式」資料夾
+3. 開啟 Localcove，按 ⌘, 在「首頁網址」填入本機工具的網址，例如 `http://localhost:3000`
 
 ## 功能
 
