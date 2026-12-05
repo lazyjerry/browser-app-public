@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-mkdir -p site/assets site/privacy site/support
+mkdir -p site/assets site/privacy site/support site/download
 
 [[ -f site/assets/icon.png ]] || { echo "缺少 site/assets/icon.png（Localcove 網站圖示）。" >&2; exit 1; }
 [[ -f site/jerry.png ]] || { echo "缺少 site/jerry.png（Build Jerry Cloudflare Page 標記圖）。" >&2; exit 1; }
@@ -12,10 +12,11 @@ mkdir -p site/assets site/privacy site/support
 rm -f \
   site/assets/style.css \
   site/assets/style-20261104.css \
+  site/assets/style-20261104-2.css \
   site/assets/language-tabs.js \
   site/assets/language-tabs-20261104.js
 
-cat > site/assets/style-20261104-2.css <<'CSS'
+cat > site/assets/style-20261205.css <<'CSS'
 :root {
   color-scheme: light;
   --ink: #171e34;
@@ -150,6 +151,10 @@ h3 { margin: 22px 0 5px; font-size: 1.02rem; line-height: 1.45; }
 .download-closing h2 { margin: 17px 0 6px; }
 .download-closing > p { max-width: 620px; margin: 0 auto 20px; color: var(--muted); }
 .download-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+a.store-button { text-decoration: none; }
+a.store-button:hover { color: var(--ink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--coral); }
+.download-panel .download-actions { justify-content: flex-start; margin-bottom: 26px; }
+.checksum { display: block; overflow-wrap: anywhere; }
 
 .page-hero { padding-block: 50px 34px; border-bottom: 2px solid var(--ink); }
 .page-hero h1 { max-width: 900px; font-size: clamp(3rem, 7vw, 6.3rem); }
@@ -368,7 +373,7 @@ cat > site/index.html <<'HTML'
   <meta property="og:url" content="https://localcove.jlab-app.cloud/">
   <meta property="og:image" content="https://localcove.jlab-app.cloud/assets/icon.png">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261104-2.css">
+  <link rel="stylesheet" href="/assets/style-20261205.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
@@ -377,8 +382,8 @@ cat > site/index.html <<'HTML'
   <header class="site-header">
     <div class="site-shell nav-wrap">
       <a class="brand" href="/" aria-current="page"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a>
-      <nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="#features-zh">功能</a><a href="/privacy/">隱私權</a><a href="/support/">支援</a></nav>
-      <nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="#features-en">Features</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+      <nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="#features-zh">功能</a><a href="/download/">下載</a><a href="/privacy/">隱私權</a><a href="/support/">支援</a></nav>
+      <nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="#features-en">Features</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
     </div>
   </header>
   <div class="language-strip"><div class="site-shell language-tabs" role="tablist" aria-label="語言 / Language"><button class="language-tab" id="language-tab-zh" type="button" role="tab" aria-controls="language-panel-zh" aria-selected="true" data-language-tab="zh">繁體中文</button><button class="language-tab" id="language-tab-en" type="button" role="tab" aria-controls="language-panel-en" aria-selected="false" tabindex="-1" data-language-tab="en">English</button></div></div>
@@ -386,7 +391,7 @@ cat > site/index.html <<'HTML'
   <div id="language-panel-zh" role="tabpanel" aria-labelledby="language-tab-zh" data-language-panel="zh" tabindex="0">
     <div class="site-shell">
       <section class="hero" aria-labelledby="hero-title-zh">
-        <div class="hero-copy"><p class="eyebrow">Local web window · macOS</p><h1 id="hero-title-zh">本機工具，<br><span class="outline">專屬視窗。</span></h1><div class="hero-actions"><button class="store-button" type="button" disabled data-download-coming-soon aria-label="Mac App Store 下載即將開放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Mac App Store</small>Coming soon</span></button><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>分享圖片</a></div><p class="status-line">MAC APP STORE 上架準備中 · macOS 13+</p></div>
+        <div class="hero-copy"><p class="eyebrow">Local web window · macOS</p><h1 id="hero-title-zh">本機工具，<br><span class="outline">專屬視窗。</span></h1><div class="hero-actions"><a class="store-button" href="/download/" data-download-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>macOS 13+ · DMG</small>免費下載</span></a><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>分享圖片</a></div><p class="status-line">免費下載 · Apple 公證 · macOS 13+</p></div>
         <p class="hero-intro"><strong>讓 localhost 工具離開分頁堆。</strong>Localcove 把本機 AI 工具、開發儀表板與自架網頁放進獨立 Mac 視窗；開啟就到工具，不被日常瀏覽打斷。</p>
       </section>
       <main id="main-zh">
@@ -401,8 +406,8 @@ cat > site/index.html <<'HTML'
             <article class="tool-card accent-violet"><div class="card-heading"><span class="index">06</span><div><h2>通知回到 macOS</h2><p>網站通知轉成系統通知</p></div></div><p>網站要求通知時先由你決定；允許後顯示在 macOS 通知中心，點一下就回到 Localcove。</p></article>
           </div>
         </section>
-        <section class="split-band" aria-label="隱私與系統需求"><div class="statement"><p class="eyebrow">Privacy by architecture</p><h2>沒有帳號。<br>沒有分析。<br>沒有追蹤。</h2><p>Localcove 不把你的設定、瀏覽網址或頁面內容傳給開發者。資料留在 Mac；你開啟的網站仍適用各自的隱私權政策。</p><p><a href="/privacy/">閱讀完整隱私權政策</a></p></div><div class="fact-list" aria-label="產品資訊"><div class="fact"><b>System</b><span>macOS 13.0 以上</span></div><div class="fact"><b>Processors</b><span>Apple 晶片與 Intel</span></div><div class="fact"><b>Web engine</b><span>系統 WKWebView</span></div><div class="fact"><b>Data</b><span>App Sandbox 本機保存</span></div><div class="fact"><b>Theme</b><span>淺色、深色、跟隨系統</span></div><div class="fact"><b>Availability</b><span>即將登上 Mac App Store</span></div></div></section>
-        <section class="download-closing" aria-labelledby="download-title-zh"><img src="/assets/icon.png" width="76" height="76" alt="Localcove App 圖示"><h2 id="download-title-zh">下載 Localcove</h2><p>Mac App Store 連結會在上架後更新。現在可以先分享介紹圖片。</p><div class="download-actions"><button class="store-button" type="button" disabled data-download-coming-soon aria-label="Mac App Store 下載即將開放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Mac App Store</small>Coming soon</span></button><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>分享給朋友</a></div></section>
+        <section class="split-band" aria-label="隱私與系統需求"><div class="statement"><p class="eyebrow">Privacy by architecture</p><h2>沒有帳號。<br>沒有分析。<br>沒有追蹤。</h2><p>Localcove 不把你的設定、瀏覽網址或頁面內容傳給開發者。資料留在 Mac；你開啟的網站仍適用各自的隱私權政策。</p><p><a href="/privacy/">閱讀完整隱私權政策</a></p></div><div class="fact-list" aria-label="產品資訊"><div class="fact"><b>System</b><span>macOS 13.0 以上</span></div><div class="fact"><b>Processors</b><span>Apple 晶片與 Intel</span></div><div class="fact"><b>Web engine</b><span>系統 WKWebView</span></div><div class="fact"><b>Data</b><span>App Sandbox 本機保存</span></div><div class="fact"><b>Theme</b><span>淺色、深色、跟隨系統</span></div><div class="fact"><b>Availability</b><span>官網下載 DMG（Apple 公證）</span></div></div></section>
+        <section class="download-closing" aria-labelledby="download-title-zh"><img src="/assets/icon.png" width="76" height="76" alt="Localcove App 圖示"><h2 id="download-title-zh">下載 Localcove</h2><p>免費下載經 Apple 公證的 DMG，打開後拖進「應用程式」就能用；也可以把介紹圖片分享給朋友。</p><div class="download-actions"><a class="store-button" href="/download/" data-download-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>macOS 13+ · DMG</small>免費下載</span></a><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>分享給朋友</a></div></section>
       </main>
     </div>
   </div>
@@ -410,7 +415,7 @@ cat > site/index.html <<'HTML'
   <div id="language-panel-en" role="tabpanel" aria-labelledby="language-tab-en" data-language-panel="en" tabindex="0" hidden>
     <div class="site-shell">
       <section class="hero" aria-labelledby="hero-title-en">
-        <div class="hero-copy"><p class="eyebrow">Local web window · macOS</p><h1 id="hero-title-en">Local tools.<br><span class="outline">Their own window.</span></h1><div class="hero-actions"><button class="store-button" type="button" disabled data-download-coming-soon aria-label="Mac App Store download coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Mac App Store</small>Coming soon</span></button><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>Share image</a></div><p class="status-line">COMING SOON TO THE MAC APP STORE · macOS 13+</p></div>
+        <div class="hero-copy"><p class="eyebrow">Local web window · macOS</p><h1 id="hero-title-en">Local tools.<br><span class="outline">Their own window.</span></h1><div class="hero-actions"><a class="store-button" href="/download/" data-download-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>macOS 13+ · DMG</small>Free download</span></a><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>Share image</a></div><p class="status-line">FREE DOWNLOAD · NOTARIZED BY APPLE · macOS 13+</p></div>
         <p class="hero-intro"><strong>Take localhost tools out of the tab pile.</strong>Localcove gives local AI tools, development dashboards, and self-hosted pages a dedicated Mac window that opens straight to the work.</p>
       </section>
       <main id="main-en">
@@ -425,8 +430,8 @@ cat > site/index.html <<'HTML'
             <article class="tool-card accent-violet"><div class="card-heading"><span class="index">06</span><div><h2>Bring notifications to macOS</h2><p>Website notifications, native</p></div></div><p>You decide when a site first asks for notifications. Allowed notifications appear in macOS Notification Center and return you to Localcove when clicked.</p></article>
           </div>
         </section>
-        <section class="split-band" aria-label="Privacy and requirements"><div class="statement"><p class="eyebrow">Privacy by architecture</p><h2>No account.<br>No analytics.<br>No tracking.</h2><p>Localcove does not send your settings, visited addresses, or page contents to the developer. Data stays on your Mac; websites you open remain subject to their own privacy policies.</p><p><a href="/privacy/">Read the full privacy policy</a></p></div><div class="fact-list" aria-label="Product details"><div class="fact"><b>System</b><span>macOS 13.0 or later</span></div><div class="fact"><b>Processors</b><span>Apple silicon and Intel</span></div><div class="fact"><b>Web engine</b><span>System WKWebView</span></div><div class="fact"><b>Data</b><span>Stored locally in App Sandbox</span></div><div class="fact"><b>Theme</b><span>Light, dark, or system</span></div><div class="fact"><b>Availability</b><span>Coming to the Mac App Store</span></div></div></section>
-        <section class="download-closing" aria-labelledby="download-title-en"><img src="/assets/icon.png" width="76" height="76" alt="Localcove app icon"><h2 id="download-title-en">Download Localcove</h2><p>The Mac App Store link will appear here after release. You can share the introduction image now.</p><div class="download-actions"><button class="store-button" type="button" disabled data-download-coming-soon aria-label="Mac App Store download coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Mac App Store</small>Coming soon</span></button><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>Share with a friend</a></div></section>
+        <section class="split-band" aria-label="Privacy and requirements"><div class="statement"><p class="eyebrow">Privacy by architecture</p><h2>No account.<br>No analytics.<br>No tracking.</h2><p>Localcove does not send your settings, visited addresses, or page contents to the developer. Data stays on your Mac; websites you open remain subject to their own privacy policies.</p><p><a href="/privacy/">Read the full privacy policy</a></p></div><div class="fact-list" aria-label="Product details"><div class="fact"><b>System</b><span>macOS 13.0 or later</span></div><div class="fact"><b>Processors</b><span>Apple silicon and Intel</span></div><div class="fact"><b>Web engine</b><span>System WKWebView</span></div><div class="fact"><b>Data</b><span>Stored locally in App Sandbox</span></div><div class="fact"><b>Theme</b><span>Light, dark, or system</span></div><div class="fact"><b>Availability</b><span>DMG from this site, notarized by Apple</span></div></div></section>
+        <section class="download-closing" aria-labelledby="download-title-en"><img src="/assets/icon.png" width="76" height="76" alt="Localcove app icon"><h2 id="download-title-en">Download Localcove</h2><p>Download the free, Apple-notarized DMG and drag Localcove into Applications. You can also share the introduction image with a friend.</p><div class="download-actions"><a class="store-button" href="/download/" data-download-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>macOS 13+ · DMG</small>Free download</span></a><a class="share-button" href="/assets/localcove-share.png" data-share-open data-language-static><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>Share with a friend</a></div></section>
       </main>
     </div>
   </div>
@@ -462,12 +467,12 @@ cat > site/privacy/index.html <<'HTML'
   <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="https://localcove.jlab-app.cloud/privacy/">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261104-2.css">
+  <link rel="stylesheet" href="/assets/style-20261205.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-language-copy="zh">跳到主要內容</a><a class="skip-link" href="#main" data-language-copy="en" hidden>Skip to main content</a>
-  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/privacy/" aria-current="page">隱私權</a><a href="/support/">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/privacy/" aria-current="page">Privacy</a><a href="/support/">Support</a></nav></div></header>
+  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/download/">下載</a><a href="/privacy/" aria-current="page">隱私權</a><a href="/support/">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/download/">Download</a><a href="/privacy/" aria-current="page">Privacy</a><a href="/support/">Support</a></nav></div></header>
   <div class="language-strip"><div class="site-shell language-tabs" role="tablist" aria-label="語言 / Language"><button class="language-tab" id="language-tab-zh" type="button" role="tab" aria-controls="language-panel-zh" aria-selected="true" data-language-tab="zh">繁體中文</button><button class="language-tab" id="language-tab-en" type="button" role="tab" aria-controls="language-panel-en" aria-selected="false" tabindex="-1" data-language-tab="en">English</button></div></div>
 
   <div class="site-shell">
@@ -528,12 +533,12 @@ cat > site/support/index.html <<'HTML'
   <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="https://localcove.jlab-app.cloud/support/">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261104-2.css">
+  <link rel="stylesheet" href="/assets/style-20261205.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-language-copy="zh">跳到主要內容</a><a class="skip-link" href="#main" data-language-copy="en" hidden>Skip to main content</a>
-  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/privacy/">隱私權</a><a href="/support/" aria-current="page">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/" aria-current="page">Support</a></nav></div></header>
+  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/download/">下載</a><a href="/privacy/">隱私權</a><a href="/support/" aria-current="page">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="/support/" aria-current="page">Support</a></nav></div></header>
   <div class="language-strip"><div class="site-shell language-tabs" role="tablist" aria-label="語言 / Language"><button class="language-tab" id="language-tab-zh" type="button" role="tab" aria-controls="language-panel-zh" aria-selected="true" data-language-tab="zh">繁體中文</button><button class="language-tab" id="language-tab-en" type="button" role="tab" aria-controls="language-panel-en" aria-selected="false" tabindex="-1" data-language-tab="en">English</button></div></div>
 
   <div class="site-shell">
@@ -571,6 +576,61 @@ cat > site/support/index.html <<'HTML'
 </html>
 HTML
 
+# 下載頁：DMG 由 public repo 的 GitHub Release 提供；發新版時更新下面的版本號、連結與 SHA-256。
+cat > site/download/index.html <<'HTML'
+<!doctype html>
+<html lang="zh-Hant-TW" data-title-zh="下載｜Localcove" data-title-en="Download | Localcove" data-description-zh="免費下載 Localcove 1.2.0：經 Apple 公證的 DMG，支援 macOS 13 以上的 Apple 晶片與 Intel Mac。" data-description-en="Download Localcove 1.2.0 for free: an Apple-notarized DMG for Apple silicon and Intel Macs running macOS 13 or later.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下載 Download｜Localcove</title>
+  <meta name="description" content="免費下載 Localcove 1.2.0：經 Apple 公證的 DMG，支援 macOS 13 以上的 Apple 晶片與 Intel Mac。">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="canonical" href="https://localcove.jlab-app.cloud/download/">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/assets/style-20261205.css">
+  <script src="/assets/site-20261104.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-language-copy="zh">跳到主要內容</a><a class="skip-link" href="#main" data-language-copy="en" hidden>Skip to main content</a>
+  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/download/" aria-current="page">下載</a><a href="/privacy/">隱私權</a><a href="/support/">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/download/" aria-current="page">Download</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></div></header>
+  <div class="language-strip"><div class="site-shell language-tabs" role="tablist" aria-label="語言 / Language"><button class="language-tab" id="language-tab-zh" type="button" role="tab" aria-controls="language-panel-zh" aria-selected="true" data-language-tab="zh">繁體中文</button><button class="language-tab" id="language-tab-en" type="button" role="tab" aria-controls="language-panel-en" aria-selected="false" tabindex="-1" data-language-tab="en">English</button></div></div>
+
+  <div class="site-shell">
+    <header class="page-hero">
+      <p class="eyebrow">Localcove · Download</p>
+      <h1><span data-language-copy="zh">下載</span><span class="outline" data-language-copy="en" hidden>Download</span></h1>
+      <p class="intro" data-language-copy="zh">免費下載經 Apple 公證的 DMG。打開後把 Localcove 拖進「應用程式」，第一次開啟不會跳出未知開發者警告。</p><p class="intro" data-language-copy="en" hidden>Download the free, Apple-notarized DMG. Open it and drag Localcove into Applications; it opens without an unidentified-developer warning.</p>
+      <p class="page-meta">Localcove 1.2.0 · macOS 13+ · Apple silicon &amp; Intel</p>
+    </header>
+
+    <main id="main" class="language-stack">
+      <article class="language-card download-panel" id="language-panel-zh" role="tabpanel" aria-labelledby="language-tab-zh" data-language-panel="zh" tabindex="0" lang="zh-Hant-TW">
+        <div class="download-actions"><a class="store-button" href="https://github.com/lazyjerry/browser-app-public/releases/download/v1.2.0/Localcove-1.2.0.dmg" data-download-dmg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Localcove 1.2.0 · 8.4 MB</small>下載 DMG</span></a><a class="share-button" href="https://github.com/lazyjerry/browser-app-public/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>所有版本</a></div>
+        <div class="support-grid">
+          <section><h3>安裝步驟</h3><ol><li>下載 DMG，按兩下打開。</li><li>把 Localcove 拖到「應用程式」資料夾。</li><li>從「應用程式」開啟 Localcove，按 ⌘, 在「首頁網址」填入工具網址，例如 <code>http://localhost:3000</code>。</li></ol></section>
+          <section><h3>系統需求</h3><ul><li>macOS 13.0 以上</li><li>Apple 晶片與 Intel 處理器（universal）</li><li>App 與 DMG 都以 Developer ID 簽章並經 Apple 公證</li></ul></section>
+          <section class="wide"><h3>更新與驗證</h3><p>這個版本沒有自動更新，有新版時回到這裡或「所有版本」下載，覆蓋「應用程式」裡的舊版即可，設定會保留。</p><p>DMG 的 SHA-256：<code class="checksum">e5bf97b8a8d334944df142a14a462996f5f737395acdcb4dbe288db3758706b6</code></p></section>
+        </div>
+      </article>
+
+      <article class="language-card download-panel" id="language-panel-en" role="tabpanel" aria-labelledby="language-tab-en" data-language-panel="en" tabindex="0" lang="en" hidden>
+        <div class="download-actions"><a class="store-button" href="https://github.com/lazyjerry/browser-app-public/releases/download/v1.2.0/Localcove-1.2.0.dmg" data-download-dmg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Localcove 1.2.0 · 8.4 MB</small>Download DMG</span></a><a class="share-button" href="https://github.com/lazyjerry/browser-app-public/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>All releases</a></div>
+        <div class="support-grid">
+          <section><h3>Install</h3><ol><li>Download the DMG and double-click to open it.</li><li>Drag Localcove into the Applications folder.</li><li>Open Localcove from Applications, press ⌘, and enter your tool's address as the Home URL, such as <code>http://localhost:3000</code>.</li></ol></section>
+          <section><h3>Requirements</h3><ul><li>macOS 13.0 or later</li><li>Apple silicon and Intel (universal)</li><li>The app and the DMG are signed with Developer ID and notarized by Apple</li></ul></section>
+          <section class="wide"><h3>Updates and verification</h3><p>This version does not update itself. When a new version is out, download it here or from All releases and replace the copy in Applications; your settings stay.</p><p>DMG SHA-256: <code class="checksum">e5bf97b8a8d334944df142a14a462996f5f737395acdcb4dbe288db3758706b6</code></p></section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer"><div class="site-shell footer-wrap"><span>© 2026 Localcove</span><span class="footer-links" data-language-copy="zh"><a href="/">首頁</a><a href="/privacy/">隱私權政策</a><a href="/support/">支援</a></span><span class="footer-links" data-language-copy="en" hidden><a href="/">Home</a><a href="/privacy/">Privacy Policy</a><a href="/support/">Support</a></span></div></footer>
+  <img src="/jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>
+HTML
+
 cat > site/404.html <<'HTML'
 <!doctype html>
 <html lang="zh-Hant-TW" data-title-zh="找不到頁面｜Localcove" data-title-en="Page Not Found | Localcove">
@@ -580,11 +640,11 @@ cat > site/404.html <<'HTML'
   <meta name="robots" content="noindex">
   <title>找不到頁面｜Localcove</title>
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/assets/style-20261104-2.css">
+  <link rel="stylesheet" href="/assets/style-20261205.css">
   <script src="/assets/site-20261104.js" defer></script>
 </head>
 <body>
-  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/privacy/">隱私權</a><a href="/support/">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></div></header>
+  <header class="site-header"><div class="site-shell nav-wrap"><a class="brand" href="/"><img src="/assets/icon.png" width="38" height="38" alt=""><span>Localcove</span></a><nav class="site-nav" aria-label="主要導覽" data-language-copy="zh"><a href="/">首頁</a><a href="/download/">下載</a><a href="/privacy/">隱私權</a><a href="/support/">支援</a></nav><nav class="site-nav" aria-label="Primary navigation" data-language-copy="en" hidden><a href="/">Home</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></div></header>
   <div class="language-strip"><div class="site-shell language-tabs" role="tablist" aria-label="語言 / Language"><button class="language-tab" id="language-tab-zh" type="button" role="tab" aria-controls="language-panel-zh" aria-selected="true" data-language-tab="zh">繁體中文</button><button class="language-tab" id="language-tab-en" type="button" role="tab" aria-controls="language-panel-en" aria-selected="false" tabindex="-1" data-language-tab="en">English</button></div></div>
   <div class="site-shell"><main><section class="language-card" id="language-panel-zh" role="tabpanel" aria-labelledby="language-tab-zh" data-language-panel="zh" tabindex="0"><p class="eyebrow">Error 404</p><h1 style="font-size:clamp(2.8rem,7vw,5.8rem)">找不到頁面</h1><p>這個網址不存在或已經移動。</p><p><a class="button" href="/">回到首頁</a></p></section><section class="language-card" id="language-panel-en" role="tabpanel" aria-labelledby="language-tab-en" data-language-panel="en" tabindex="0" lang="en" hidden><p class="eyebrow">Error 404</p><h1 style="font-size:clamp(2.8rem,7vw,5.8rem)"><span class="outline">Page not found</span></h1><p>This address does not exist or has moved.</p><p><a class="button" href="/">Back to home</a></p></section></main></div>
   <footer class="site-footer"><div class="site-shell">© 2026 Localcove</div></footer>
@@ -609,4 +669,4 @@ cat > site/_redirects <<'REDIRECTS'
 /support.html     /support/  301
 REDIRECTS
 
-echo "已更新 site/ 行銷頁、隱私權政策、支援頁、404 頁、共用樣式與圖示。"
+echo "已更新 site/ 行銷頁、下載頁、隱私權政策、支援頁、404 頁、共用樣式與圖示。"

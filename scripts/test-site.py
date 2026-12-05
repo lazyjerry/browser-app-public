@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 
 
 BASE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:4173").rstrip("/")
-PAGES = ("/", "/privacy/", "/support/")
+PAGES = ("/", "/download/", "/privacy/", "/support/")
+DMG_URL = "https://github.com/lazyjerry/browser-app-public/releases/download/v1.2.0/Localcove-1.2.0.dmg"
 LANGUAGES = {
     "zh": {"locale": "zh-TW", "html_lang": "zh-Hant-TW", "query": "zh-Hant"},
     "en": {"locale": "en-US", "html_lang": "en", "query": "en"},
@@ -84,12 +85,12 @@ def assert_language_tab_style(page) -> None:
 
 
 def assert_marketing_actions(page) -> None:
-    coming_soon = page.locator("[data-download-coming-soon]:visible")
-    assert coming_soon.count() >= 1
-    for index in range(coming_soon.count()):
-        control = coming_soon.nth(index)
-        assert control.evaluate("node => node.tagName") == "BUTTON"
-        assert control.is_disabled()
+    download_cta = page.locator("[data-download-cta]:visible")
+    assert download_cta.count() >= 1
+    for index in range(download_cta.count()):
+        control = download_cta.nth(index)
+        assert control.evaluate("node => node.tagName") == "A"
+        assert control.get_attribute("href").startswith("/download/"), control.get_attribute("href")
 
     share_link = page.locator("[data-share-open]:visible").last
     assert share_link.get_attribute("href") == "/assets/localcove-share.png"
@@ -133,6 +134,11 @@ def assert_page(page, path: str, language: str, viewport_name: str) -> None:
 
     if path == "/":
         assert_marketing_actions(page)
+
+    if path == "/download/":
+        dmg_link = page.locator("[data-download-dmg]:visible")
+        assert dmg_link.count() == 1
+        assert dmg_link.get_attribute("href") == DMG_URL
 
     assert not errors, f"{path} {language} {viewport_name} errors={errors}"
 

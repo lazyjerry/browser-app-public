@@ -1,6 +1,6 @@
 ---
 title: 功能清單（依 use case）
-updated: 2026-11-11
+updated: 2026-12-05
 sources:
   - README.md
   - app.go
@@ -60,9 +60,9 @@ adr: []
 |---|---|---|
 | 交付前檢查 | gofmt、兩平台 go vet、單元測試 | [建置與 App Store 外散布](business/build-distribution.md) |
 | 建置 | macOS（本機架構或 universal）、Windows（amd64／arm64）、圖示重產 | [建置與 App Store 外散布](business/build-distribution.md) |
-| App Store 外散布 | Developer ID 簽章、公證、staple、上架前檢查 | [建置與 App Store 外散布](business/build-distribution.md) |
+| App Store 外散布 | Developer ID 簽章、公證、staple、上架前檢查，輸出 zip 與 DMG | [建置與 App Store 外散布](business/build-distribution.md) |
 | Mac App Store 上架 | 憑證與描述檔、打包上傳、上架資料、截圖、沙盒驗收、送審與撤回 | [Mac App Store 上架](business/app-store.md) |
-| 產品官網 | 靜態官網、隱私權與支援頁的更新、測試與部署 | [產品官網](business/website.md) |
+| 產品官網 | 靜態官網、下載頁、隱私權與支援頁的更新、測試與部署 | [產品官網](business/website.md) |
 
 ## 規劃中
 

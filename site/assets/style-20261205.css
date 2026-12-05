@@ -132,6 +132,10 @@ h3 { margin: 22px 0 5px; font-size: 1.02rem; line-height: 1.45; }
 .download-closing h2 { margin: 17px 0 6px; }
 .download-closing > p { max-width: 620px; margin: 0 auto 20px; color: var(--muted); }
 .download-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+a.store-button { text-decoration: none; }
+a.store-button:hover { color: var(--ink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--coral); }
+.download-panel .download-actions { justify-content: flex-start; margin-bottom: 26px; }
+.checksum { display: block; overflow-wrap: anywhere; }
 
 .page-hero { padding-block: 50px 34px; border-bottom: 2px solid var(--ink); }
 .page-hero h1 { max-width: 900px; font-size: clamp(3rem, 7vw, 6.3rem); }

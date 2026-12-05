@@ -17,7 +17,7 @@ fi
 
 echo "==> 檢查正式網址（CDN 更新可能要幾秒）"
 fail=0
-for path in / /privacy/ /support/; do
+for path in / /download/ /privacy/ /support/; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$SITE_URL$path" || true)"
   echo "  $path → $code"
   [[ "$code" == "200" ]] || fail=1
