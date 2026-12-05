@@ -65,7 +65,7 @@ Localcove 的靜態官網（`https://localcove.jlab-app.cloud/`），提供行�
 - Cloudflare Web Analytics 的 beacon 會被 CSP 擋下；`test-site.py` 只在 `SITE_URL` 是 https 時忽略這則 console error。
 - 本機 `http.server` 不會以 `404.html` 回應不存在的路徑，所以測試只驗 404 狀態碼，另外直接開 `/404.html` 驗內容；正式環境由 Cloudflare Pages 回 `404.html`。
 - `test-site.sh` 需要 `sips`（macOS）、`rg`、`node`、`python3` 與 Python Playwright；`update-site-content.sh` 也需要 Playwright 產分享圖。
-- 部署前要先 `wrangler login`。CDN 更新可能要幾秒，部署後檢查失敗可稍後重跑檢查。
+- 部署前要先 `wrangler login`。登入的 Cloudflare 帳號不只一個時，wrangler 在非互動模式不會自己選，要用環境變數 `CLOUDFLARE_ACCOUNT_ID` 指定 Pages 專案 `localcove` 所在的帳號。CDN 更新可能要幾秒，部署後檢查失敗可稍後重跑檢查。
 
 ## 相關設定
 

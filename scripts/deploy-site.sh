@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 把 site/（行銷首頁、隱私權政策、支援頁）部署到 Cloudflare Pages 專案 localcove，
 # 正式網址 https://localcove.jlab-app.cloud/。需要先登入 wrangler（wrangler login）。
+# 登入的帳號不只一個時，用 CLOUDFLARE_ACCOUNT_ID 指定 localcove 專案所在的帳號。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
